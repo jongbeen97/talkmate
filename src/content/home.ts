@@ -50,7 +50,7 @@ export const sectionCopy = {
   seasons: {
     labelEn: 'Moments',
     title: '금요일 저녁의 기록',
-    lead: '1기가 모여서 보낸 시간들.',
+    lead: '톡메이트의 모임 분위기를 보여 주는 예시 이미지 세 장.',
     linkLabel: '기수 활동 전체 보기',
   },
   expression: {

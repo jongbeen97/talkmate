@@ -56,9 +56,8 @@ describe('동아리가 정한 개수를 지킨다', () => {
     expect(merits.map((merit) => merit.id)).toContain('word-up-culture-day');
   });
 
-  it('활동 사진은 4~5장이다 (가로로 한 줄에 놓이는 것이 전제)', () => {
-    expect(activityPhotos.length).toBeGreaterThanOrEqual(4);
-    expect(activityPhotos.length).toBeLessThanOrEqual(5);
+  it('활동 사진은 3장이다 (운영진이 선택한 사진 세 장)', () => {
+    expect(activityPhotos).toHaveLength(3);
   });
 
   it('출석 도장판은 12칸이다 (3개월 × 매주 금요일)', () => {

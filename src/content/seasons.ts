@@ -2,7 +2,7 @@
  * '기수 활동' 페이지 내용.
  *
  * ■ 활동 사진 교체가 이 파일의 주된 용도다.
- *   지금 들어 있는 사진은 전부 예시(Unsplash 무료 사진)이고,
+ *   지금 들어 있는 사진은 운영진이 선택한 편집 예시 이미지이고,
  *   화면에도 '예시 사진' 배지가 붙어 있다.
  *   실제 활동 사진으로 바꾼 뒤 isPlaceholder 를 false 로 내리면 배지가 사라진다.
  *   → docs/CONTENT_GUIDE.md "활동 사진 올리기" 참고.
@@ -26,42 +26,26 @@ export interface ActivityPhoto {
 export const activityPhotos = [
   {
     id: 'photo-01',
-    src: '/images/season-01-outdoor-cafe.webp',
-    alt: '야외 카페 테이블에 둘러앉아 이야기를 나누는 사람들',
-    caption: '금요일 저녁, 첫 질문을 꺼내는 순간',
-    tone: '#262626',
+    src: '/images/season-01-reading-2026.jpg',
+    alt: '나무 책상에 둘러앉아 원서와 공책을 펼치고 아이스커피를 마시며 공부하는 세 사람',
+    caption: '영어 원서와 함께하는 스터디',
+    tone: '#968174',
     isPlaceholder: true,
   },
   {
     id: 'photo-02',
-    src: '/images/season-02-library.webp',
-    alt: '서가 사이 큰 테이블에 모여 자료를 보는 사람들',
-    caption: '주간 과제 인증 — 이번 주에 한 것 꺼내 놓기',
-    tone: '#c0a6a6',
+    src: '/images/season-02-notes-2026.jpg',
+    alt: '아이보리 벽 앞에서 니트를 입고 각자 공책에 필기하는 사람들과 아이스커피',
+    caption: '함께 표현을 적어 보는 시간',
+    tone: '#b7a696',
     isPlaceholder: true,
   },
   {
     id: 'photo-03',
-    src: '/images/season-03-laughing.webp',
-    alt: '밝은 야외에서 함께 웃고 있는 사람들',
-    caption: '말이 꼬여도 웃고 넘어가는 분위기',
-    tone: '#f3f3f3',
-    isPlaceholder: true,
-  },
-  {
-    id: 'photo-04',
-    src: '/images/season-04-table.webp',
-    alt: '음료를 두고 테이블에 둘러앉아 대화하는 사람들',
-    caption: 'WORD UP CULTURE DAY — 장면 하나로 한 시간',
-    tone: '#260c0c',
-    isPlaceholder: true,
-  },
-  {
-    id: 'photo-05',
-    src: '/images/season-05-rooftop.webp',
-    alt: '도시 풍경이 보이는 루프탑에 모인 사람들',
-    caption: '대면 모임이 있는 주의 마무리',
-    tone: '#f3f3f3',
+    src: '/images/season-03-self-study-2026.jpg',
+    alt: '나무 책상에 앉아 영어 원서를 읽고 공책에 필기하는 남성과 노트북, 아이스커피',
+    caption: '원서를 읽고 문장을 정리하는 시간',
+    tone: '#766151',
     isPlaceholder: true,
   },
 ] as const satisfies readonly ActivityPhoto[];
