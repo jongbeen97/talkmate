@@ -15,7 +15,7 @@ import styles from './SeasonPreview.module.css';
  * ══════════════════════════════════════════════════════════════════════
  *
  * 【화면 어디에 나오나】 메인(/), 어두운 MERIT 밴드 다음.
- * 【생김새】 사진 다섯 장을 잡지처럼 배치(첫 장이 크게) + 아래에 기수 요약 한 줄.
+ * 【생김새】 사진 세 장을 균형 있게 배치 + 아래에 기수 요약 한 줄.
  *
  * 【사진을 바꾸려면】 src/content/seasons.ts 의 activityPhotos
  * 【기수 설명을 고치려면】 src/content/seasons.ts 의 seasons
