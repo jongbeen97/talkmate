@@ -20,14 +20,14 @@ export function ActivityShowcase() {
         <SectionHeading
           labelEn="Moments"
           title="활동 사진"
-          lead="금요일 저녁의 테이블, 과제를 꺼내 놓는 시간, 그리고 컬처 데이."
+          lead="영어 원서와 스터디 분위기를 보여 주는 이미지 세 장."
           id="activity-heading"
         />
       </div>
       <ActivityGallery
         photos={activityPhotos}
         layout="mosaic"
-        hint="현재 보이는 사진은 분위기를 보여 주기 위한 예시입니다. 실제 활동 사진으로 교체되면 '예시 사진' 표시가 사라집니다."
+        hint="현재 보이는 사진은 편집한 예시 이미지이며, 실제 모임 장면을 기록한 사진이 아닙니다."
       />
     </Section>
   );
