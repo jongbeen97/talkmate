@@ -9,6 +9,18 @@ interface ExpressionCardProps {
   readonly headingLevel?: 'h3' | 'h4' | undefined;
 }
 
+/**
+ * ══════════════════════════════════════════════════════════════════════
+ * ExpressionCard — 영어 표현 한 장
+ * ══════════════════════════════════════════════════════════════════════
+ *
+ * 【화면 어디에 나오나】 메인의 '이번 주 표현', 콘텐츠 페이지의 표현 목록.
+ * 【표현 내용을 고치려면】 src/content/expressions.ts
+ *
+ * 【두 가지 크기】
+ *   feature  이번 주 표현 — 크게, 왼쪽에 색 띠가 붙습니다
+ *   compact  지난 표현 — 작게
+ */
 export function ExpressionCard({
   expression,
   variant = 'compact',

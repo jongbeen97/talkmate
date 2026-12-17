@@ -63,7 +63,7 @@
 }
 
 .primary:hover {
-  background: #7c4507;
+  background: var(--color-accent-text-hover);
   box-shadow: 0 10px 26px rgba(147, 83, 10, 0.32);
 }
 
@@ -101,7 +101,7 @@
 }
 
 .onInkSolid:hover {
-  background: #f7b45b;
+  background: var(--color-accent-hover);
 }
 
 /* 글자만 있는 링크형. 섹션 끝의 '더 보기'. */

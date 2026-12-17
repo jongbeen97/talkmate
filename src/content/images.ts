@@ -29,6 +29,11 @@ export const images = {
     alt: '카페 창가 테이블에서 네 사람이 마주 보고 대화하는 모습',
     tone: '#8c4026',
   },
+  meritRealCommunication: {
+    src: '/images/merit-real-communication.webp',
+    alt: '여러 사람이 나무 테이블에 둘러앉아 함께 이야기하는 모습',
+    tone: '#262626',
+  },
   curriculumSpeaking: {
     src: '/images/curriculum-speaking.webp',
     alt: '회의실 테이블에 모여 서로의 이야기를 듣고 있는 사람들',

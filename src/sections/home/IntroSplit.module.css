@@ -1,0 +1,73 @@
+/* ──────────────────────────────────────────────────────────────────────
+ * IntroSplit — 메인 두 번째 구간 (사진 + 공감 목록)
+ * 넓은 화면에서 왼쪽 사진 7 : 오른쪽 글 5 로 나뉩니다.
+ * ────────────────────────────────────────────────────────────────────── */
+
+.figure {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow-md);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 사진 아래쪽에 걸치는 설명 띠 */
+.caption {
+  position: absolute;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: rgba(11, 27, 43, 0.84);
+  border-radius: var(--radius-md);
+  color: rgba(243, 236, 225, 0.92);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  backdrop-filter: blur(4px);
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-5);
+  align-content: center;
+  height: 100%;
+}
+
+.listTitle {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-4);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  font-size: var(--text-base);
+  color: var(--color-body);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  line-height: var(--leading-snug);
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 0.1em;
+  color: var(--color-accent-2-text);
+  background: var(--color-accent-2-soft);
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 700;
+}

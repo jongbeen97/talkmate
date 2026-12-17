@@ -30,7 +30,9 @@
    */
   --color-accent: #efa13c; /* amber - 장식 */
   --color-accent-soft: #fbe3c0;
+  --color-accent-hover: #f7b45b; /* 장식 앰버 위에 마우스를 올렸을 때 */
   --color-accent-text: #93530a; /* amber - 글자/흰글자 바탕 (흰 배경 대비 4.9:1) */
+  --color-accent-text-hover: #7c4507; /* 주 버튼 hover */
   --color-accent-2: #16a39a; /* teal - 장식 */
   --color-accent-2-soft: #d3f0ed;
   --color-accent-2-text: #0a5f59; /* teal - 글자 (흰 배경 대비 5.4:1) */

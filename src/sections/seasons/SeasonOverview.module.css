@@ -1,23 +1,26 @@
-.seasonCard {
+/* ──────────────────────────────────────────────────────────────────────
+ * SeasonOverview — 기수 활동 페이지의 '기수 안내'
+ * 왼쪽에 제목과 기수 이름 / 오른쪽에 설명과 숫자 네 칸.
+ * ────────────────────────────────────────────────────────────────────── */
+
+.aside {
   display: grid;
   gap: var(--space-5);
-  margin-top: var(--space-7);
-  padding: var(--space-6);
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
 }
 
-.topRow {
+.statusRow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
 }
 
-.name {
-  font-size: var(--text-2xl);
+.seasonName {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1;
 }
 
 .period {
@@ -25,8 +28,13 @@
   color: var(--color-muted);
 }
 
+.content {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+}
+
 .summary {
-  max-width: 48rem;
   font-size: var(--text-lg);
   line-height: var(--leading-body);
   color: var(--color-body);
@@ -35,8 +43,6 @@
 .stats {
   display: grid;
   gap: var(--space-4);
-  padding-top: var(--space-5);
-  border-top: 1px dashed var(--color-line);
 }
 
 .stat {
@@ -58,14 +64,8 @@
   line-height: var(--leading-snug);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 560px) {
   .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1024px) {
-  .stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

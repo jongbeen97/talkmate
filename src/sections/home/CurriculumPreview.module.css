@@ -1,39 +1,39 @@
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-5);
-  margin-bottom: var(--space-7);
+/* ──────────────────────────────────────────────────────────────────────
+ * CurriculumPreview — 메인의 커리큘럼 3가지
+ *
+ * 왼쪽에 제목(스크롤해도 따라옴) / 오른쪽에 가로로 긴 카드 3장이 세로로 쌓입니다.
+ * 예전처럼 3장을 똑같은 크기로 나란히 놓으면 자동 생성된 표처럼 보입니다.
+ * ────────────────────────────────────────────────────────────────────── */
+
+.asideFoot {
+  margin-top: var(--space-5);
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.asideNote {
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+  color: var(--color-muted);
+  max-width: 24rem;
 }
 
 .list {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
+/* 카드 한 장: 좁은 화면은 사진이 위, 넓은 화면은 사진이 왼쪽 */
 .card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  transition:
-    transform var(--duration-base) var(--ease-out),
-    box-shadow var(--duration-base) var(--ease-out);
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
+  display: grid;
+  gap: 0;
 }
 
 .figure {
   position: relative;
-  aspect-ratio: 16 / 10;
   overflow: hidden;
+  aspect-ratio: 16 / 9;
 }
 
 .image {
@@ -54,11 +54,17 @@
 }
 
 .body {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: var(--space-3);
+  align-content: center;
   padding: var(--space-5);
-  flex: 1;
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
 }
 
 .titleEn {
@@ -83,8 +89,7 @@
 .details {
   display: grid;
   gap: var(--space-2);
-  margin-top: auto;
-  padding-top: var(--space-4);
+  padding-top: var(--space-3);
   border-top: 1px dashed var(--color-line);
   font-size: var(--text-base);
   color: var(--color-muted);
@@ -107,14 +112,13 @@
   background: var(--color-accent);
 }
 
-@media (min-width: 768px) {
-  .list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (min-width: 640px) {
+  .card {
+    grid-template-columns: 13rem 1fr;
   }
 
-  /* 나란히 놓였을 때만 제목 높이를 맞춘다.
-     한 줄로 쌓이는 모바일에서 이 규칙을 적용하면 짧은 제목 아래로 빈 띠가 생긴다. */
-  .title {
-    min-height: 2lh;
+  .figure {
+    aspect-ratio: auto;
+    height: 100%;
   }
 }

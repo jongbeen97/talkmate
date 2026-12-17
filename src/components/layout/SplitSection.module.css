@@ -1,0 +1,88 @@
+/* ──────────────────────────────────────────────────────────────────────
+ * SplitSection — 한 행을 좌/우 두 칸으로 나누는 섹션의 모양
+ *
+ * 화면 어디에 나오나: 메인·소개·콘텐츠 페이지의 '두 칸짜리' 구간 전부.
+ * 좁은 화면에서는 자동으로 위아래 한 줄로 쌓입니다(1024px 미만).
+ * ────────────────────────────────────────────────────────────────────── */
+
+.section {
+  position: relative;
+  padding-block: var(--space-section);
+}
+
+.paper {
+  background: transparent;
+}
+
+.sunken {
+  background: linear-gradient(
+    180deg,
+    rgba(236, 226, 210, 0) 0%,
+    rgba(236, 226, 210, 0.7) 18%,
+    rgba(236, 226, 210, 0.7) 82%,
+    rgba(236, 226, 210, 0) 100%
+  );
+}
+
+.ink {
+  color: var(--color-on-ink);
+  background: var(--color-ink);
+  overflow: hidden;
+}
+
+.ink::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(760px 420px at 8% 0%, rgba(239, 161, 60, 0.22), transparent 62%),
+    radial-gradient(700px 420px at 95% 100%, rgba(22, 163, 154, 0.2), transparent 60%);
+}
+
+.ink > * {
+  position: relative;
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-7);
+}
+
+/* 좌우 비율 — 균등 분할을 피하는 것이 이 사이트의 레이아웃 규칙입니다.
+   모든 칸이 똑같은 폭이면 화면이 '자동 생성된 표'처럼 보입니다. */
+@media (min-width: 1024px) {
+  .grid {
+    gap: var(--space-8);
+  }
+
+  /* 왼쪽이 좁다 — 제목/설명을 왼쪽에 세우고 본문을 오른쪽에 둘 때 */
+  .narrow {
+    grid-template-columns: 4fr 7fr;
+  }
+
+  /* 왼쪽이 넓다 — 사진이나 큰 블록이 왼쪽에 올 때 */
+  .wide {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  /* 거의 반반 — 성격이 다른 두 블록을 나란히 둘 때(한 행에 두 주제) */
+  .balanced {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* 스크롤해도 왼쪽 제목이 따라오게 한다. 긴 오른쪽 목록을 읽는 동안
+     '지금 어느 섹션인지'가 계속 보여서 잡지 지면처럼 읽힙니다. */
+  .stickyLeft > :first-child {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-6));
+    align-self: start;
+  }
+}
+
+/* 좁은 화면에서 오른쪽 칸을 먼저 보여 주고 싶을 때 (사진 먼저 등) */
+@media (max-width: 1023px) {
+  .reverseOnMobile > :first-child {
+    order: 2;
+  }
+}

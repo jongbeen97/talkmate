@@ -80,6 +80,30 @@ MEASURE_JS = r"""
 })()
 """
 
+SCROLL_THROUGH_JS = r"""
+(async () => {
+  // 한 화면씩 끝까지 내려갔다가 맨 위로 돌아온다.
+  // loading="lazy" 사진은 화면 근처에 와야 불러오기 때문에,
+  // 이 과정을 거치지 않으면 긴 페이지 아래쪽 사진이 빈 채로 찍힌다.
+  const step = Math.round(window.innerHeight * 0.8);
+  const total = document.documentElement.scrollHeight;
+  for (let y = 0; y < total; y += step) {
+    window.scrollTo(0, y);
+    await new Promise((r) => setTimeout(r, 90));
+  }
+  window.scrollTo(0, 0);
+  await new Promise((r) => setTimeout(r, 160));
+
+  // 아직 안 끝난 이미지가 있으면 기다린다(최대 3초).
+  const pending = [...document.images].filter((img) => !img.complete);
+  await Promise.race([
+    Promise.all(pending.map((img) => img.decode().catch(() => undefined))),
+    new Promise((r) => setTimeout(r, 3000)),
+  ]);
+  return document.images.length;
+})()
+"""
+
 
 def find_chrome() -> str:
     candidates = [
@@ -178,7 +202,19 @@ async def capture() -> int:
                         {'expression': 'document.fonts.ready', 'awaitPromise': True},
                         session,
                     )
-                    await asyncio.sleep(0.5)
+                    # 아래까지 한 번 훑어 내려가며 lazy 로딩 사진을 전부 불러온다.
+                    # 이걸 건너뛰면 화면 밖 사진이 '검은 네모'로 찍혀서
+                    # 있지도 않은 이미지 버그를 쫓게 된다.
+                    await send(
+                        'Runtime.evaluate',
+                        {
+                            'expression': SCROLL_THROUGH_JS,
+                            'awaitPromise': True,
+                            'returnByValue': True,
+                        },
+                        session,
+                    )
+                    await asyncio.sleep(0.6)
 
                     measured = await send(
                         'Runtime.evaluate',

@@ -86,7 +86,7 @@ export const merits = [
     title: '실소통 중심 회화 환경',
     body: '같은 교실에서 같은 억양으로 연습하는 환경이 아닙니다. 동아리 안에 다양한 국적·언어·문화적 배경을 가진 구성원이 있어서, 연습이 곧 실제 대화가 됩니다.',
     points: ['서로 다른 배경의 구성원과 직접 대화', '교재 밖 표현과 진짜 반응을 그 자리에서 확인'],
-    image: images.aboutCafeTalk,
+    image: images.meritRealCommunication,
   },
   {
     id: 'word-up-culture-day',

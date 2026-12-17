@@ -43,15 +43,17 @@ talkmate/
    │  ├─ ContentsPage.tsx
    │  └─ NotFoundPage.tsx (+ .module.css)
    ├─ sections/
-   │  ├─ home/      Hero · CurriculumPreview · SeasonPreview · ExpressionPreview · ContentsPreview
-   │  ├─ about/     AboutIntro · CurriculumDetail · RecruitInfo
+   │  ├─ home/      Hero · IntroSplit · CurriculumPreview · SeasonPreview · ExpressionAndMembers
+   │  ├─ about/     AboutIntro · CurriculumDetail · RecruitInfo(+ApplyAndOrganizer)
    │  ├─ seasons/   SeasonOverview · ActivityShowcase · WeeklyFlow
-   │  ├─ contents/  AttendanceBoard · WeeklyExpressions · MemberOnly · ResourceDownloads
+   │  ├─ contents/  AttendanceBoard · WeeklyExpressions · MembersAndResources
    │  └─ shared/    MeritSection          (메인과 소개 페이지가 함께 쓴다)
    ├─ components/
-   │  ├─ layout/    SiteHeader · SiteFooter · MobileCtaBar · PageHero · ClosingCta · Section · ScrollToTop
+   │  ├─ layout/    SiteHeader · SiteFooter · MobileCtaBar · PageHero · ClosingCta
+   │  │             Section · SplitSection · ScrollToTop
    │  └─ ui/        Button · LinkButton · ExternalLink · Badge · Modal · LockedDialog
-   │                SectionHeading · SettledText · ExpressionCard · ActivityGallery · buttonClass
+   │                SectionHeading · SettledText · ExpressionCard · ActivityGallery
+   │                buttonClass · cardClass
    ├─ content/      site · nav · home · about · seasons · contents · expressions · images
    │                content.test.ts       (내용 무결성 테스트)
    ├─ lib/          safeUrl · csp · settled  (+ 각 테스트)
@@ -64,16 +66,33 @@ talkmate/
 
 메인(`/`)
 
-1. `Hero` — 사진 + APPLY/QUESTION + 요약 카드 3장
-2. `CurriculumPreview` — 커리큘럼 3카드
-3. `MeritSection` — 어두운 밴드, MERIT 2장
-4. `SeasonPreview` — 활동 사진 가로 나열
-5. `ExpressionPreview` — 눌린 면, 이번 주 표현
-6. `ContentsPreview` — 콘텐츠 4카드
+1. `Hero` — 사진 + APPLY/QUESTION, 아래에 요약 카드 3장이 겹쳐 올라옴
+2. `IntroSplit` — 사진 7 : 공감 목록 5 (좌우 2칸)
+3. `CurriculumPreview` — 왼쪽 제목(고정) : 오른쪽 가로형 카드 3장
+4. `MeritSection` — 어두운 밴드, 7 : 5 비대칭 카드 2장
+5. `SeasonPreview` — 활동 사진 모자이크(첫 장 크게) + 기수 요약
+6. `ExpressionAndMembers` — **한 행에 두 주제**: 이번 주 표현 / 회원이 쓰는 것들
 7. `ClosingCta` — 사진 밴드 + 지원 버튼
 
 표면(`paper` / `sunken` / `ink`)을 번갈아 두는 것이 스크롤 리듬을 만듭니다.
 같은 표면을 세 번 이어 쓰면 페이지가 밋밋해집니다.
+
+## 레이아웃 규칙 — '자동 생성된 템플릿'처럼 보이지 않게
+
+이 프로젝트에서 가장 쉽게 되돌아가는 실수가 **모든 섹션을 '제목 → 그 아래 균등 카드'로
+쌓는 것**입니다. 각각은 멀쩡하지만 모아 놓으면 AI가 찍어 낸 페이지처럼 보입니다.
+
+| 쓰지 않는 것                             | 대신 쓰는 것                                                 |
+| ---------------------------------------- | ------------------------------------------------------------ |
+| 제목 아래 3등분·4등분 균등 그리드만 반복 | `SplitSection` 으로 좌우 비대칭(4:7, 7:5) 구성               |
+| 사진을 전부 같은 크기 카드에 넣기        | 모자이크(첫 장 크게), 가로형 카드, 전면 배경 사진을 섞기     |
+| 순서 있는 단계를 표나 균등 카드로        | 세로 타임라인(`WeeklyFlow`)                                  |
+| 섹션마다 제목을 위에만                   | 긴 목록 옆에는 왼쪽에 제목을 세우고 `stickyLeft` 로 따라오게 |
+| 블록을 칼같이 끊기                       | 히어로의 요약 카드처럼 다음 블록이 **걸쳐 올라오게**         |
+
+**한 행에 두 주제**를 두는 구간이 페이지마다 하나씩 있습니다
+(메인: 표현/회원, 소개: 지원 방법/운영진, 콘텐츠: 회원 전용/자료).
+`SplitSection ratio="balanced"` 가 그 역할입니다.
 
 ## 새로 추가하는 법
 

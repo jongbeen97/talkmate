@@ -9,6 +9,20 @@ function navLinkClass({ isActive }: { isActive: boolean }): string {
   return [styles.navLink, isActive ? styles.navLinkActive : null].filter(Boolean).join(' ');
 }
 
+/**
+ * ══════════════════════════════════════════════════════════════════════
+ * SiteHeader — 모든 페이지 맨 위의 머리띠
+ * ══════════════════════════════════════════════════════════════════════
+ *
+ * 【화면 어디에 나오나】 모든 페이지 상단(스크롤해도 따라옵니다).
+ * 【메뉴 이름·순서를 바꾸려면】 src/content/nav.ts
+ * 【버튼 주소를 바꾸려면】 src/content/site.ts 의 links
+ *
+ * 【햄버거 메뉴(≡)를 쓰지 않은 이유】
+ *   메뉴가 네 개뿐이라 좁은 화면에서도 한 줄에 들어갑니다.
+ *   한 번 더 누르게 만들 이유가 없어서 머리띠 아래에 그대로 펼쳐 둡니다.
+ */
+
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
 

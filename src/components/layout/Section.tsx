@@ -3,6 +3,23 @@ import styles from './Section.module.css';
 
 export type SectionSurface = 'paper' | 'sunken' | 'ink';
 
+/**
+ * ══════════════════════════════════════════════════════════════════════
+ * Section — 한 덩어리(가로 밴드) 하나를 감싸는 틀
+ * ══════════════════════════════════════════════════════════════════════
+ *
+ * 【이 파일이 하는 일】
+ *   섹션의 위아래 여백과 배경색을 책임집니다. 섹션마다 여백을 직접 주면
+ *   값이 제각각이 되고, 스크롤할 때 리듬이 깨집니다.
+ *
+ * 【배경 세 가지】
+ *   paper   투명 — 페이지 전체 배경이 그대로 비칩니다(기본)
+ *   sunken  살짝 눌린 띠 — 한 페이지에 한두 번
+ *   ink     어두운 밴드 — 한 페이지에 한두 번만. 많이 쓰면 무거워집니다
+ *
+ * 【좌우 두 칸으로 나누고 싶다면】 이 컴포넌트 대신 SplitSection 을 쓰세요.
+ */
+
 interface SectionProps {
   readonly children: ReactNode;
   readonly surface?: SectionSurface | undefined;

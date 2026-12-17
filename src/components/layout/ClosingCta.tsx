@@ -9,7 +9,17 @@ interface ClosingCtaProps {
   readonly body: string;
 }
 
-/** 모든 페이지의 마지막 블록. 끝까지 읽은 사람이 바로 지원할 수 있게 한다. */
+/**
+ * ══════════════════════════════════════════════════════════════════════
+ * ClosingCta — 모든 페이지의 마지막 블록 (지원 안내)
+ * ══════════════════════════════════════════════════════════════════════
+ *
+ * 【화면 어디에 나오나】 네 페이지 모두의 맨 끝, 푸터 바로 위.
+ * 【왜 모든 페이지에 있나】
+ *   끝까지 읽은 사람이 다시 위로 올라가지 않고 바로 지원할 수 있어야 합니다.
+ * 【문구를 고치려면】 각 페이지 파일(src/pages/*.tsx)에서 직접 넘깁니다.
+ * 【버튼 주소】 src/content/site.ts 의 links
+ */
 export function ClosingCta({ eyebrow, headline, body }: ClosingCtaProps) {
   return (
     <section

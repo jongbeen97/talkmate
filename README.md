@@ -47,7 +47,8 @@ npm run dev      # 개발 서버 (http://localhost:5173)
 
 | 문서                                                 | 읽을 사람                                 |
 | ---------------------------------------------------- | ----------------------------------------- |
-| [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md)       | 문구·사진·일정을 고치는 운영진            |
+| [docs/VIBE_CODING.md](docs/VIBE_CODING.md)           | **코드를 몰라도 AI에게 시켜 고치려는 분** |
+| [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md)       | 문구·사진·일정을 직접 고치는 운영진       |
 | [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md)       | 이 사이트가 무엇이고 왜 이렇게 만들었는지 |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)         | 코드를 고치는 사람                        |
 | [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md)       | 색·글꼴·간격을 건드리는 사람              |

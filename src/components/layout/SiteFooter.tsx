@@ -6,6 +6,21 @@ import styles from './SiteFooter.module.css';
 
 const currentYear = new Date().getFullYear();
 
+/**
+ * ══════════════════════════════════════════════════════════════════════
+ * SiteFooter — 모든 페이지 맨 아래
+ * ══════════════════════════════════════════════════════════════════════
+ *
+ * 【화면 어디에 나오나】 모든 페이지 하단(어두운 영역).
+ * 【내용을 고치려면】
+ *   동아리 이름·소개·연락처: src/content/site.ts
+ *   메뉴 목록: src/content/nav.ts
+ *
+ * 【'개인정보를 수집하지 않습니다' 문구】
+ *   사실입니다. 이 사이트에는 폼·쿠키·접속 분석이 없습니다.
+ *   그 전제가 바뀌면 이 문구부터 고쳐야 합니다(docs/SECURITY.md).
+ */
+
 export function SiteFooter() {
   return (
     <footer className={styles.footer}>

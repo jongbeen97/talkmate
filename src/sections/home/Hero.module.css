@@ -1,10 +1,21 @@
+/* ──────────────────────────────────────────────────────────────────────
+ * Hero — 메인 페이지 맨 위 큰 화면
+ *
+ * 화면 어디에 나오나: 메인(/) 첫 화면.
+ * 쌓는 순서: 사진 → 어두운 겹 → 격자 무늬 → 글자, 그리고 아래 요약 카드 3장.
+ *
+ * 요약 카드는 일부러 히어로 '밖으로' 절반쯤 걸치게 두었습니다.
+ * 블록이 칼같이 끊기지 않고 겹쳐야 화면에 깊이가 생깁니다.
+ * ────────────────────────────────────────────────────────────────────── */
+
 .hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: min(92svh, 860px);
+  min-height: min(90svh, 820px);
   display: flex;
   align-items: flex-end;
+  padding-bottom: var(--space-9);
   color: var(--color-on-ink);
   background: var(--color-ink);
 }
@@ -15,47 +26,49 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 42%;
+  object-position: 50% 40%;
   z-index: -3;
 }
 
-/* 사진 위에 덮는 어두운 겹. 글자 대비를 확보하는 유일한 수단이므로
-   사진을 바꿔도 이 값은 건드리지 말 것. */
+/* 사진 위에 덮는 어두운 겹. 글자 대비를 확보하는 유일한 장치이므로
+   사진을 바꿔도 이 값은 낮추지 마세요.
+   왼쪽에서 오른쪽으로 옅어지게 해서 글자는 왼쪽, 사진은 오른쪽이 살아납니다. */
 .scrim {
   position: absolute;
   inset: 0;
   z-index: -2;
   background:
     linear-gradient(
-      180deg,
-      rgba(11, 27, 43, 0.82) 0%,
-      rgba(11, 27, 43, 0.58) 34%,
-      rgba(11, 27, 43, 0.86) 78%,
-      rgba(11, 27, 43, 0.96) 100%
+      100deg,
+      rgba(8, 20, 33, 0.95) 0%,
+      rgba(9, 22, 36, 0.8) 40%,
+      rgba(11, 27, 43, 0.46) 70%,
+      rgba(11, 27, 43, 0.62) 100%
     ),
-    radial-gradient(900px 520px at 8% 16%, rgba(239, 161, 60, 0.3), transparent 60%),
-    radial-gradient(760px 480px at 96% 4%, rgba(22, 163, 154, 0.26), transparent 58%);
+    linear-gradient(180deg, rgba(11, 27, 43, 0.5) 0%, transparent 30%, rgba(11, 27, 43, 0.8) 100%),
+    radial-gradient(900px 520px at 4% 22%, rgba(239, 161, 60, 0.26), transparent 62%);
 }
 
-/* 사진 위 미세 격자 — 디지털 질감 한 겹. 과하지 않게 아주 옅게. */
+/* 사진 위 미세 격자 — 디지털 질감 한 겹. 아주 옅게만. */
 .grid {
   position: absolute;
   inset: 0;
   z-index: -1;
-  opacity: 0.16;
+  opacity: 0.14;
   background-image:
     linear-gradient(to right, rgba(243, 236, 225, 0.5) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(243, 236, 225, 0.5) 1px, transparent 1px);
-  background-size: 96px 96px;
-  mask-image: radial-gradient(900px 500px at 70% 30%, #000 0%, transparent 72%);
+  background-size: 92px 92px;
+  mask-image: radial-gradient(820px 460px at 76% 34%, #000 0%, transparent 74%);
 }
 
 .inner {
   position: relative;
   width: 100%;
-  padding-block: clamp(5rem, 14vh, 7.5rem) var(--space-7);
+  padding-top: clamp(5rem, 13vh, 7rem);
   display: grid;
   gap: var(--space-5);
+  max-width: 44rem;
 }
 
 .eyebrowRow {
@@ -74,16 +87,6 @@
   color: var(--color-accent);
 }
 
-.headline {
-  max-width: 18ch;
-  font-size: var(--text-5xl);
-  font-weight: 600;
-  line-height: 1.12;
-  color: #fff;
-  white-space: pre-line;
-  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
-}
-
 .wordmark {
   display: block;
   margin-bottom: var(--space-3);
@@ -94,8 +97,18 @@
   color: var(--color-accent);
 }
 
+.headline {
+  max-width: 17ch;
+  font-size: var(--text-5xl);
+  font-weight: 600;
+  line-height: 1.1;
+  color: #fff;
+  white-space: pre-line;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.4);
+}
+
 .lead {
-  max-width: 34rem;
+  max-width: 32rem;
   font-size: var(--text-lg);
   line-height: var(--leading-body);
   color: rgba(243, 236, 225, 0.88);
@@ -114,58 +127,56 @@
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-5);
   font-size: var(--text-sm);
-  color: rgba(243, 236, 225, 0.66);
+  color: rgba(243, 236, 225, 0.62);
 }
 
-/* ── 히어로 하단의 요약 카드 세 장 ───────────────────────────────────── */
+/* ── 히어로에 걸치는 요약 카드 세 장 ─────────────────────────────────── */
+
+.factsWrap {
+  position: relative;
+  z-index: 2;
+}
 
 .facts {
   display: grid;
   gap: var(--space-3);
-  margin-top: var(--space-4);
   padding: 0;
 }
 
 .fact {
   display: grid;
   gap: var(--space-1);
-  padding: var(--space-4) var(--space-5);
-  background: rgba(243, 236, 225, 0.08);
-  border: 1px solid rgba(243, 236, 225, 0.16);
-  border-radius: var(--radius-md);
-  backdrop-filter: blur(6px);
 }
 
 .factLabel {
   font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .factEmphasis {
   font-size: var(--text-lg);
   font-weight: 700;
-  color: #fff;
+  color: var(--color-ink);
+  line-height: var(--leading-snug);
 }
 
 .factDetail {
   font-size: var(--text-sm);
-  color: rgba(243, 236, 225, 0.7);
+  color: var(--color-muted);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 720px) {
   .facts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* 히어로 위로 끌어올려 걸치게 한다 */
+    margin-top: calc(var(--space-8) * -1);
   }
 }
 
 @media (min-width: 1024px) {
   .inner {
-    padding-block: clamp(6rem, 16vh, 9rem) var(--space-8);
-  }
-
-  .facts {
-    max-width: 58rem;
+    padding-top: clamp(6rem, 15vh, 8.5rem);
   }
 }

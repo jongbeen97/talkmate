@@ -20,6 +20,20 @@ export const quickFacts = [
   { label: '모집', emphasis: '상시 모집', detail: '운영 중 · 기본 3개월 이상' },
 ] as const;
 
+/**
+ * 히어로 다음에 오는 공감 구간.
+ * 커리큘럼(해결책)을 보여 주기 전에 '내 이야기구나' 하는 지점을 먼저 둡니다.
+ * 항목 목록은 src/content/about.ts 의 welcomeList 를 그대로 가져다 씁니다
+ * (두 곳에 같은 문장을 적어 두면 한쪽만 고쳐집니다).
+ */
+export const intro = {
+  labelEn: 'Why Talk Mate',
+  title: '문법은 아는데,\n입이 안 떨어지는 사람들',
+  lead: '토크 메이트는 영어를 "공부하는" 모임이 아니라 영어로 "말하는" 모임입니다.\n매주 금요일 저녁, 실제로 입을 떼는 자리를 만듭니다.',
+  listTitle: '이런 분이 오시면 좋아요',
+  photoCaption: '같은 질문을 짝을 바꿔 가며 여러 번 — 두 번째부터 문장이 달라집니다.',
+} as const;
+
 export const sectionCopy = {
   curriculum: {
     labelEn: 'Curriculum',

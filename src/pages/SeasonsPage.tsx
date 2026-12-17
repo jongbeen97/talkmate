@@ -7,6 +7,18 @@ import { ActivityShowcase } from '@/sections/seasons/ActivityShowcase';
 import { SeasonOverview } from '@/sections/seasons/SeasonOverview';
 import { WeeklyFlow } from '@/sections/seasons/WeeklyFlow';
 
+/**
+ * ══════════════════════════════════════════════════════════════════════
+ * SeasonsPage — 기수 활동 페이지(/seasons)
+ * ══════════════════════════════════════════════════════════════════════
+ *
+ * 【구간 순서】
+ *   1 PageHero          페이지 제목
+ *   2 SeasonOverview    기수 안내 (왼쪽 기수 이름 / 오른쪽 숫자)
+ *   3 ActivityShowcase  활동 사진 (잡지식 배치)
+ *   4 WeeklyFlow        한 주의 흐름 (세로 타임라인)
+ *   5 ClosingCta        지원 안내
+ */
 export function SeasonsPage() {
   const currentSeason = seasons[0];
 

@@ -44,6 +44,16 @@
   border-style: dashed;
 }
 
+/* 사진 위에 얹는 배지. 밝은 사진에서도 읽히도록 어두운 바탕을 깐다.
+   pending 을 사진 위에 그대로 쓰면 글자가 사진에 묻혀 사라진다. */
+.onPhoto {
+  color: rgba(243, 236, 225, 0.92);
+  background: rgba(11, 27, 43, 0.72);
+  border-color: rgba(243, 236, 225, 0.28);
+  border-style: dashed;
+  backdrop-filter: blur(3px);
+}
+
 .dot {
   width: 6px;
   height: 6px;

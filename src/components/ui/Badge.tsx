@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import styles from './Badge.module.css';
 
-export type BadgeTone = 'accent' | 'teal' | 'ink' | 'neutral' | 'pending';
+export type BadgeTone = 'accent' | 'teal' | 'ink' | 'neutral' | 'pending' | 'onPhoto';
 
 interface BadgeProps {
   readonly children: ReactNode;

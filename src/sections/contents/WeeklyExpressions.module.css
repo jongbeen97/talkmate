@@ -1,10 +1,48 @@
-.feature {
-  margin-top: var(--space-7);
+/* ──────────────────────────────────────────────────────────────────────
+ * WeeklyExpressions — 콘텐츠 페이지의 '주간 영어 표현'
+ * 왼쪽에 제목과 사진(스크롤해도 따라옴) / 오른쪽에 표현 카드들.
+ * ────────────────────────────────────────────────────────────────────── */
+
+.aside {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.figure {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow-md);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caption {
+  position: absolute;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: rgba(11, 27, 43, 0.84);
+  border-radius: var(--radius-md);
+  color: rgba(243, 236, 225, 0.92);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  backdrop-filter: blur(4px);
+}
+
+.content {
+  display: grid;
+  gap: var(--space-5);
 }
 
 .listTitle {
-  margin-top: var(--space-8);
-  margin-bottom: var(--space-5);
+  margin-top: var(--space-3);
   font-size: var(--text-xl);
 }
 
@@ -13,14 +51,8 @@
   gap: var(--space-4);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1200px) {
-  .list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

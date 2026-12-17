@@ -10,7 +10,15 @@ interface PageHeroProps {
   readonly meta?: readonly string[] | undefined;
 }
 
-/** 메인을 제외한 모든 페이지의 머리. 사진 + 어두운 겹 + 제목. */
+/**
+ * ══════════════════════════════════════════════════════════════════════
+ * PageHero — 메인을 제외한 모든 페이지의 머리 부분
+ * ══════════════════════════════════════════════════════════════════════
+ *
+ * 【화면 어디에 나오나】 소개·기수 활동·콘텐츠 페이지 맨 위.
+ * 【생김새】 사진 → 어두운 겹 → 제목. 메인 히어로보다 낮고 조용합니다.
+ * 【제목·설명을 고치려면】 각 페이지 파일(src/pages/*.tsx)에서 직접 넘깁니다.
+ */
 export function PageHero({ labelEn, title, lead, image, meta }: PageHeroProps) {
   return (
     <div className={styles.hero} style={{ backgroundColor: image.tone }}>

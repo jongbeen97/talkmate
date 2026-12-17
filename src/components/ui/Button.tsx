@@ -9,7 +9,16 @@ interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'cla
   readonly className?: string | undefined;
 }
 
-/** 페이지 안에서 무언가를 '실행'하는 버튼. 이동이 목적이면 LinkButton / ExternalLink 를 쓴다. */
+/**
+ * ══════════════════════════════════════════════════════════════════════
+ * Button — 눌러서 '무언가가 일어나는' 버튼
+ * ══════════════════════════════════════════════════════════════════════
+ *
+ * 【언제 이걸 쓰나】 도장 찍기, 모달 닫기처럼 페이지 안에서 동작이 일어날 때.
+ * 【다른 곳으로 이동할 때는】
+ *   사이트 안의 페이지 → LinkButton
+ *   바깥 주소(구글 폼 등) → ExternalLink  (반드시 이것을 거쳐야 합니다)
+ */
 export function Button({
   children,
   variant,
