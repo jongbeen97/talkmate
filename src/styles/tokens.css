@@ -17,7 +17,7 @@
   --color-ink-2: #13293d;
   --color-ink-3: #1d3a52;
   --color-body: #2b3d4d; /* 본문 글자 */
-  --color-muted: #637585; /* 보조 설명 (본문보다 작게만 사용) */
+  --color-muted: #5c6e7d; /* 보조 설명 — 종이 배경 대비 4.94:1 (AA 통과) */
   --color-on-ink: #f3ece1; /* 어두운 면 위의 글자 */
   --color-on-ink-muted: #b9c6d2;
 

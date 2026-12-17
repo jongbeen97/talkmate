@@ -13,6 +13,14 @@
   max-width: 36rem;
 }
 
+/* 왼쪽 글이 오른쪽(사진 + 카드)보다 짧아 아래가 빌 때,
+   빈 자리를 아래에 몰지 않고 위아래로 나눠 덜 어색하게 만든다. */
+.textColumn {
+  display: grid;
+  align-content: center;
+  height: 100%;
+}
+
 .paragraphs p {
   white-space: pre-line;
 }

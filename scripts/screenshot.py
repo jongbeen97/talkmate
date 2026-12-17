@@ -82,25 +82,41 @@ MEASURE_JS = r"""
 
 SCROLL_THROUGH_JS = r"""
 (async () => {
-  // 한 화면씩 끝까지 내려갔다가 맨 위로 돌아온다.
-  // loading="lazy" 사진은 화면 근처에 와야 불러오기 때문에,
-  // 이 과정을 거치지 않으면 긴 페이지 아래쪽 사진이 빈 채로 찍힌다.
+  // loading="lazy" 사진은 화면 근처에 와야 불러온다. 전체 페이지 캡처는 스크롤 없이
+  // 한 번에 그리므로, 그대로 찍으면 아래쪽 사진이 단색 네모로 남는다.
+  //
+  // img.decode() 로는 해결되지 않는다 — 아직 요청조차 시작하지 않은 lazy 이미지에
+  // decode() 를 걸면 그대로 대기하다 타임아웃된다. loading 을 eager 로 바꿔
+  // 로딩을 강제한 뒤 onload 를 기다려야 한다.
+  for (const img of document.images) {
+    img.loading = 'eager';
+  }
+
   const step = Math.round(window.innerHeight * 0.8);
   const total = document.documentElement.scrollHeight;
   for (let y = 0; y < total; y += step) {
     window.scrollTo(0, y);
-    await new Promise((r) => setTimeout(r, 90));
+    await new Promise((r) => setTimeout(r, 60));
   }
   window.scrollTo(0, 0);
-  await new Promise((r) => setTimeout(r, 160));
 
-  // 아직 안 끝난 이미지가 있으면 기다린다(최대 3초).
-  const pending = [...document.images].filter((img) => !img.complete);
   await Promise.race([
-    Promise.all(pending.map((img) => img.decode().catch(() => undefined))),
-    new Promise((r) => setTimeout(r, 3000)),
+    Promise.all(
+      [...document.images].map((img) =>
+        img.complete
+          ? Promise.resolve()
+          : new Promise((r) => {
+              img.addEventListener('load', r, { once: true });
+              img.addEventListener('error', r, { once: true });
+            }),
+      ),
+    ),
+    new Promise((r) => setTimeout(r, 8000)),
   ]);
-  return document.images.length;
+
+  await new Promise((r) => setTimeout(r, 200));
+  // 아직 비어 있는 사진이 있으면 캡처 결과를 믿을 수 없으므로 개수를 돌려준다.
+  return [...document.images].filter((img) => img.naturalWidth === 0).length;
 })()
 """
 
@@ -205,7 +221,7 @@ async def capture() -> int:
                     # 아래까지 한 번 훑어 내려가며 lazy 로딩 사진을 전부 불러온다.
                     # 이걸 건너뛰면 화면 밖 사진이 '검은 네모'로 찍혀서
                     # 있지도 않은 이미지 버그를 쫓게 된다.
-                    await send(
+                    loaded = await send(
                         'Runtime.evaluate',
                         {
                             'expression': SCROLL_THROUGH_JS,
@@ -214,7 +230,9 @@ async def capture() -> int:
                         },
                         session,
                     )
-                    await asyncio.sleep(0.6)
+                    empty_images = loaded.get('result', {}).get('value', 0)
+                    if empty_images:
+                        failures.append(f'{name}@{label}: 사진 {empty_images}장이 로드되지 않음')
 
                     measured = await send(
                         'Runtime.evaluate',

@@ -51,8 +51,20 @@
   gap: var(--space-4);
 }
 
+/* 각 칸의 카드가 칸 높이를 꽉 채우게 한다.
+   이게 없으면 같은 줄 카드들의 아랫변이 제각각이라 미완성처럼 보인다. */
+.list > li {
+  display: grid;
+}
+
 @media (min-width: 900px) {
   .list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* 표현 개수가 홀수면 마지막 한 장이 왼쪽에 혼자 남고 오른쪽이 통째로 빈다.
+     그 경우에만 마지막 카드가 두 칸을 다 쓰게 한다. */
+  .list > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }

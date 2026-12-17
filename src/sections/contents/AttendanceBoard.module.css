@@ -2,7 +2,8 @@
   display: grid;
   gap: var(--space-6);
   margin-top: var(--space-7);
-  align-items: start;
+  /* start 로 두면 내용이 적은 오른쪽 패널만 짧아져 두 상자의 아랫변이 어긋난다. */
+  align-items: stretch;
 }
 
 .panel {

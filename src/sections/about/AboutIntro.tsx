@@ -22,7 +22,7 @@ export function AboutIntro() {
       ratio="wide"
       ariaLabelledBy="about-intro-heading"
       left={
-        <div>
+        <div className={styles.textColumn}>
           <SectionHeading
             labelEn="Who We Are"
             title="영어로 말하는 모임"

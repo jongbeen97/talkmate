@@ -51,8 +51,8 @@ export const images = {
   },
   cultureDayCinema: {
     src: '/images/culture-day-cinema.webp',
-    alt: '극장 좌석에 나란히 앉아 화면을 보고 있는 관객들',
-    tone: '#262626',
+    alt: '극장 좌석에 앉아 팝콘을 들고 영화를 보는 사람들',
+    tone: '#0c2640',
   },
   bandGoldenHour: {
     src: '/images/band-golden-hour.webp',
