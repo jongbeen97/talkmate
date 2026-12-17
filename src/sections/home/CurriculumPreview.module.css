@@ -1,5 +1,5 @@
 /* ──────────────────────────────────────────────────────────────────────
- * CurriculumPreview — 메인의 커리큘럼 3가지
+ * CurriculumPreview — 메인의 세 가지 활동과 편집 예시 사진
  *
  * 왼쪽에 제목(스크롤해도 따라옴) / 오른쪽에 가로로 긴 카드 3장이 세로로 쌓입니다.
  * 예전처럼 3장을 똑같은 크기로 나란히 놓으면 자동 생성된 표처럼 보입니다.
@@ -40,17 +40,25 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: blur(1.5px) saturate(0.88);
+  transform: scale(1.025);
   transition: transform 600ms var(--ease-out);
 }
 
 .card:hover .image {
-  transform: scale(1.04);
+  transform: scale(1.055);
 }
 
 .tag {
   position: absolute;
   left: var(--space-4);
   bottom: var(--space-4);
+}
+
+.exampleBadge {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
 }
 
 .body {

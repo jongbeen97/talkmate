@@ -62,11 +62,6 @@ export function Hero() {
               {links.question.label}
             </ExternalLink>
           </div>
-
-          <p className={styles.applyNote}>
-            <span>APPLY · {links.apply.description}</span>
-            <span>QUESTION · {links.question.description}</span>
-          </p>
         </div>
 
         {/* 포스터는 장식이 아니라 동아리를 소개하는 그림이라 CSS 배경이 아닌 <img> 로 둔다.
