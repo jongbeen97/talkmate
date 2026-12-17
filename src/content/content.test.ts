@@ -64,13 +64,8 @@ describe('동아리가 정한 개수를 지킨다', () => {
     expect(attendance.totalSlots).toBe(12);
   });
 
-  it('메뉴는 메인·동아리 소개·기수 활동·콘텐츠 네 개다', () => {
-    expect(navItems.map((item) => item.label)).toEqual([
-      '메인',
-      '동아리 소개',
-      '기수 활동',
-      '콘텐츠',
-    ]);
+  it('메뉴는 메인·동아리 소개·콘텐츠 세 개다', () => {
+    expect(navItems.map((item) => item.label)).toEqual(['메인', '동아리 소개', '콘텐츠']);
   });
 });
 
