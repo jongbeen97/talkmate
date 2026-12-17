@@ -1,0 +1,131 @@
+.base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.base:hover {
+  transform: translateY(-1px);
+}
+
+.base:active {
+  transform: translateY(0);
+}
+
+.base[aria-disabled='true'],
+.base:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+/* ── 크기 ────────────────────────────────────────────────────────────── */
+
+.sm {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.md {
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--text-base);
+}
+
+.lg {
+  padding: var(--space-4) var(--space-7);
+  font-size: var(--text-md);
+  letter-spacing: 0.01em;
+}
+
+/* ── 색 ──────────────────────────────────────────────────────────────── */
+
+/* 주 행동(지원하기). 흰 글자를 얹으므로 진한 쪽 토큰을 쓴다. */
+.primary {
+  color: #fff;
+  background: var(--color-accent-text);
+  border-color: var(--color-accent-text);
+  box-shadow: 0 6px 18px rgba(147, 83, 10, 0.26);
+}
+
+.primary:hover {
+  background: #7c4507;
+  box-shadow: 0 10px 26px rgba(147, 83, 10, 0.32);
+}
+
+/* 보조 행동(문의하기). 밝은 바탕 위 테두리형. */
+.secondary {
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border-color: var(--color-line-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.secondary:hover {
+  border-color: var(--color-ink);
+  background: #fff;
+}
+
+/* 어두운 밴드 위에서 쓰는 보조 행동. */
+.onInk {
+  color: var(--color-on-ink);
+  background: transparent;
+  border-color: var(--color-line-on-ink);
+}
+
+.onInk:hover {
+  background: rgba(243, 236, 225, 0.12);
+  border-color: var(--color-on-ink);
+}
+
+/* 어두운 밴드 위에서 쓰는 주 행동. */
+.onInkSolid {
+  color: var(--color-ink);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  box-shadow: 0 8px 24px rgba(239, 161, 60, 0.3);
+}
+
+.onInkSolid:hover {
+  background: #f7b45b;
+}
+
+/* 글자만 있는 링크형. 섹션 끝의 '더 보기'. */
+.ghost {
+  color: var(--color-accent-2-text);
+  background: transparent;
+  border-color: transparent;
+  padding-inline: var(--space-2);
+}
+
+.ghost:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+}
+
+.block {
+  width: 100%;
+}
+
+/* 버튼 안에서 움직이는 화살표 */
+.arrow {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.base:hover .arrow {
+  transform: translateX(3px);
+}

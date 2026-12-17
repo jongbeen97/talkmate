@@ -1,0 +1,91 @@
+.card {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 큰 카드(이번 주 표현)는 왼쪽에 굵은 색 띠를 둬서 한눈에 구분된다. */
+.feature {
+  padding-left: calc(var(--space-6) + 6px);
+  box-shadow: var(--shadow-md);
+}
+
+.feature::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--space-6);
+  bottom: var(--space-6);
+  width: 6px;
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+  background: linear-gradient(180deg, var(--color-accent), var(--color-accent-2));
+}
+
+.topRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.quote {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-ink);
+  letter-spacing: -0.015em;
+}
+
+.feature .quote {
+  font-size: var(--text-3xl);
+}
+
+.compact .quote {
+  font-size: var(--text-xl);
+}
+
+.meaning {
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--color-body);
+}
+
+.example {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--color-paper-2);
+  border-radius: var(--radius-md);
+}
+
+.exampleEn {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-style: italic;
+  color: var(--color-ink);
+  line-height: var(--leading-snug);
+}
+
+.exampleKo {
+  font-size: var(--text-base);
+  color: var(--color-muted);
+  line-height: var(--leading-snug);
+}
+
+.note {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-accent-2-text);
+}
+
+.noteMark {
+  font-weight: 700;
+}

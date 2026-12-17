@@ -1,0 +1,7 @@
+node_modules
+dist
+coverage
+.shots
+.imgwork
+package-lock.json
+public/images

@@ -1,0 +1,175 @@
+.layout {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-7);
+  align-items: start;
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── 도장판 ──────────────────────────────────────────────────────────── */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.2)),
+    var(--color-paper-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+
+.slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 2px dashed var(--color-line-strong);
+  border-radius: 50%;
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.slotStamped {
+  border-style: solid;
+  border-color: transparent;
+}
+
+/* 찍힌 도장. 살짝 비뚤게 앉아야 '찍은 것'처럼 보인다. */
+.stamp {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  gap: 1px;
+  border: 2.5px solid var(--color-accent-text);
+  border-radius: 50%;
+  color: var(--color-accent-text);
+  background: rgba(239, 161, 60, 0.16);
+  transform: rotate(-9deg);
+  animation: stampIn 320ms var(--ease-out);
+}
+
+.stampWord {
+  font-family: var(--font-display);
+  font-size: clamp(0.62rem, 2.4vw, 0.82rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.stampWeek {
+  font-size: 0.6rem;
+  font-weight: 700;
+  opacity: 0.8;
+  line-height: 1;
+}
+
+@keyframes stampIn {
+  from {
+    opacity: 0;
+    transform: rotate(-26deg) scale(2.1);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(-6deg) scale(0.94);
+  }
+}
+
+/* ── 조작부 ──────────────────────────────────────────────────────────── */
+
+.progressRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.progressNumber {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.progressNumber span {
+  font-size: var(--text-lg);
+  color: var(--color-muted);
+}
+
+.progressBar {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-3);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+  transition: width var(--duration-base) var(--ease-out);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.complete {
+  padding: var(--space-4);
+  background: var(--color-accent-2-soft);
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-accent-2-text);
+  line-height: var(--leading-snug);
+}
+
+.storageNotice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-muted);
+}
+
+.storageMark {
+  font-weight: 700;
+  color: var(--color-accent-text);
+}
+
+/* 진행 상황 한 줄. storageNotice 를 재사용하면 2열 그리드의 첫 칸(auto)에 들어가
+   글자가 세로로 눌리므로 별도 클래스로 둔다. */
+.statusText {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-muted);
+}
+
+@media (min-width: 560px) {
+  .board {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: 1.35fr 1fr;
+    gap: var(--space-7);
+  }
+}

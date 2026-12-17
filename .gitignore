@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-ssr/
+.shots/
+.imgwork/
+*.local
+.env
+.env.local
+.env.*.local
+.DS_Store
+.vite/
+coverage/
+*.log
+npm-debug.log*
+.vercel
