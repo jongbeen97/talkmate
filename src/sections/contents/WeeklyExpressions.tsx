@@ -41,12 +41,12 @@ export function WeeklyExpressions() {
           />
           <figure
             className={styles.figure}
-            style={{ backgroundColor: images.expressionScrabble.tone }}
+            style={{ backgroundColor: images.expressionNotes.tone }}
           >
             <img
               className={styles.image}
-              src={images.expressionScrabble.src}
-              alt={images.expressionScrabble.alt}
+              src={images.expressionNotes.src}
+              alt={images.expressionNotes.alt}
               loading="lazy"
             />
             <figcaption className={styles.caption}>

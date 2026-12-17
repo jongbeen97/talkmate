@@ -18,7 +18,7 @@ import styles from './IntroSplit.module.css';
  * 【글을 고치려면】 제목·설명: src/content/home.ts 의 intro
  *                   목록 5줄: src/content/about.ts 의 welcomeList
  *                   (소개 페이지와 같은 목록을 공유합니다 — 한 곳만 고치면 양쪽이 바뀝니다)
- * 【사진을 바꾸려면】 src/content/images.ts 의 aboutCafeTalk
+ * 【사진을 바꾸려면】 src/content/images.ts 의 aboutStudyroom
  */
 export function IntroSplit() {
   return (
@@ -27,11 +27,11 @@ export function IntroSplit() {
       reverseOnMobile
       ariaLabelledBy="intro-heading"
       left={
-        <figure className={styles.figure} style={{ backgroundColor: images.aboutCafeTalk.tone }}>
+        <figure className={styles.figure} style={{ backgroundColor: images.aboutStudyroom.tone }}>
           <img
             className={styles.image}
-            src={images.aboutCafeTalk.src}
-            alt={images.aboutCafeTalk.alt}
+            src={images.aboutStudyroom.src}
+            alt={images.aboutStudyroom.alt}
             loading="lazy"
           />
           <figcaption className={styles.caption}>{intro.photoCaption}</figcaption>

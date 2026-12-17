@@ -31,7 +31,7 @@ export function AboutPage() {
         labelEn="About"
         title={'영어 공부가 아니라\n영어 대화를 합니다'}
         lead={site.description}
-        image={images.aboutCafeTalk}
+        image={images.aboutStudyroom}
         meta={[recruit.schedule.value, recruit.format.value, recruit.region.value]}
       />
       <AboutIntro />

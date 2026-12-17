@@ -2,13 +2,17 @@
  * 사이트에서 쓰는 사진 목록.
  *
  * ■ 사진을 우리 동아리 실제 사진으로 바꾸는 법
- *   1. public/images/ 에 같은 파일명으로 덮어쓰거나, 새 파일명을 넣고 아래 src 를 고친다.
+ *   1. public/images/ 에 새 파일명으로 넣고 아래 src 를 고친다.
+ *      (같은 이름으로 덮어쓰지 말 것 — /images/* 에 1년 캐시가 걸려 있어
+ *       이미 방문한 사람에게는 옛 사진이 계속 보인다. docs/DEPLOYMENT.md)
  *   2. alt 는 "눈이 안 보이는 사람에게 이 사진을 한 문장으로 설명한다"는 기준으로 다시 쓴다.
  *   3. tone 은 사진이 로딩되기 전에 깔리는 평균색이다. 대충 비슷한 색이면 된다.
  *   자세한 절차는 docs/CONTENT_GUIDE.md 의 "사진 교체" 항목.
  *
- * ■ 지금 들어 있는 사진은 Unsplash 의 무료 라이선스 사진이다(상업적 이용 가능).
- *   실제 활동 사진이 준비되면 전부 교체하는 것을 전제로 깔아 둔 것이다.
+ * ■ 아래 다섯 장은 운영진이 보내 준 실제 활동 사진이다.
+ *     aboutStudyroom / curriculumSpeaking / curriculumGoal / curriculumMedia / expressionNotes
+ *   나머지(히어로, MERIT, 컬처데이, 맺음 배경 등)는 아직 Unsplash 무료 사진이고,
+ *   실제 사진이 준비되면 같은 방법으로 하나씩 바꾸면 된다.
  */
 
 export interface SiteImage {
@@ -24,10 +28,10 @@ export const images = {
     alt: '카페 테이블에 둘러앉아 웃으며 이야기를 나누는 사람들',
     tone: '#d9d9d9',
   },
-  aboutCafeTalk: {
-    src: '/images/about-cafe-talk.webp',
-    alt: '카페 창가 테이블에서 네 사람이 마주 보고 대화하는 모습',
-    tone: '#8c4026',
+  aboutStudyroom: {
+    src: '/images/about-studyroom.webp',
+    alt: '창가 스터디룸에서 노트북과 공책을 펴 놓고 각자 준비하는 동아리 멤버 세 사람',
+    tone: '#6c625e',
   },
   meritRealCommunication: {
     src: '/images/merit-real-communication.webp',
@@ -35,19 +39,19 @@ export const images = {
     tone: '#262626',
   },
   curriculumSpeaking: {
-    src: '/images/curriculum-speaking.webp',
-    alt: '회의실 테이블에 모여 서로의 이야기를 듣고 있는 사람들',
-    tone: '#d9d9d9',
+    src: '/images/curriculum-speaking-discussion.webp',
+    alt: "화이트보드에 적힌 토론 주제 'What makes a good teammate?' 를 보며 앉아 있는 멤버들",
+    tone: '#767473',
   },
   curriculumGoal: {
-    src: '/images/curriculum-goal.webp',
-    alt: '책상에서 노트에 학습 목표를 적고 있는 사람',
-    tone: '#f3f3f3',
+    src: '/images/curriculum-goal-toeic.webp',
+    alt: '토익 교재와 손으로 단어를 정리한 공책이 책상에 놓여 있는 모습',
+    tone: '#5c6665',
   },
   curriculumMedia: {
-    src: '/images/curriculum-media.webp',
-    alt: '헤드폰을 쓰고 노트북으로 영상 자료를 보며 따라 말하는 사람',
-    tone: '#8c8c73',
+    src: '/images/curriculum-media-reading.webp',
+    alt: '테이블에 나란히 앉아 영어 원서 The Little Prince 를 함께 읽는 멤버 세 사람',
+    tone: '#766a5f',
   },
   cultureDayCinema: {
     src: '/images/culture-day-cinema.webp',
@@ -64,10 +68,10 @@ export const images = {
     alt: '따뜻한 조명이 켜진 카페 내부',
     tone: '#400c0c',
   },
-  expressionScrabble: {
-    src: '/images/expression-scrabble.webp',
-    alt: "나무 타일로 'learn languages' 를 만들어 놓은 모습",
-    tone: '#59260c',
+  expressionNotes: {
+    src: '/images/expression-vocab-notes.webp',
+    alt: '펼친 영어책 옆에 그날 나온 단어와 뜻을 적어 둔 공책 여러 권',
+    tone: '#968c81',
   },
 } as const satisfies Record<string, SiteImage>;
 

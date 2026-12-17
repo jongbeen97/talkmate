@@ -17,7 +17,7 @@ import styles from './MeritSection.module.css';
  * 【글을 고치려면】 카드 2장 내용: src/content/about.ts 의 merits
  *                   메인 제목 문구: src/content/home.ts 의 sectionCopy.merit
  *                   소개 페이지 제목 문구: src/pages/AboutPage.tsx 에서 직접 넘깁니다
- * 【사진을 바꾸려면】 src/content/images.ts 의 aboutCafeTalk / cultureDayCinema
+ * 【사진을 바꾸려면】 src/content/images.ts 의 meritRealCommunication / cultureDayCinema
  */
 
 interface MeritSectionProps {
