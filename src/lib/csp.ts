@@ -9,15 +9,15 @@
  * 그래서 src/lib/csp.test.ts 가 vercel.json 과 이 값을 비교한다.
  *
  * 외부 호스트를 추가하는 것은 보안 결정이다. 왜 필요한지 커밋 메시지에 남길 것.
- *   - cdn.jsdelivr.net  : Pretendard(한글 본문 서체) CSS + woff2
- *   - fonts.googleapis.com / fonts.gstatic.com : Fraunces(영문 디스플레이 서체)
+ * 현재 허용된 외부 호스트는 없다. 서체(주아체)도 번들에 포함해 'self' 에서 받는다
+ * (src/styles/talkmate-poster-theme/).
  */
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "base-uri 'self'",
   "script-src 'self'",
-  "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com",
-  "font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com data:",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
   "img-src 'self' data:",
   "connect-src 'self'",
   "object-src 'none'",

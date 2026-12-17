@@ -71,8 +71,8 @@ grep -rn 'eslint-disable' src/                    # 결과가 없어야 함
 
 ```
 default-src 'self'; base-uri 'self'; script-src 'self';
-style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com;
-font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com data:;
+style-src 'self' 'unsafe-inline';
+font-src 'self' data:;
 img-src 'self' data:; connect-src 'self'; object-src 'none';
 frame-ancestors 'none'; form-action 'none'; upgrade-insecure-requests
 ```
@@ -87,7 +87,7 @@ frame-ancestors 'none'; form-action 'none'; upgrade-insecure-requests
 
 HMR 이 인라인 스크립트와 웹소켓을 쓰기 때문에 적용하면 개발이 불가능합니다
 (`apply: 'build'`). 그래서 **CSP 문제는 `npm run build && npm run preview` 에서만 보입니다.**
-서체 CDN 이나 이미지 출처를 바꿨다면 반드시 preview 에서 콘솔을 확인하세요.
+서체나 이미지 출처를 바꿨다면 반드시 preview 에서 콘솔을 확인하세요.
 
 ## 4. 환경 변수
 

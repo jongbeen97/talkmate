@@ -6,20 +6,25 @@
  */
 
 :root {
+  /**
+   * 색은 TALK MATE 포스터(라벤더 바탕 · 핑크 · 민트)에서 뽑았다.
+   * 대비 수치는 WCAG 2.1 기준으로 계산한 값이다.
+   */
+
   /* ── 바탕색 ───────────────────────────────────────────────────────── */
-  --color-paper: #fbf7f0; /* 기본 배경 (따뜻한 종이) */
-  --color-paper-2: #f4ede1; /* 한 단계 눌린 배경 */
-  --color-paper-3: #ece2d2; /* 구분선/테두리에 가까운 면 */
-  --color-surface: #ffffff; /* 카드 */
+  --color-paper: #fcf8ff; /* 기본 배경 (아주 옅은 라벤더) */
+  --color-paper-2: #f4ebff; /* 한 단계 눌린 배경 */
+  --color-paper-3: #ebdaff; /* 구분선/테두리에 가까운 면 */
+  --color-surface: #fffaff; /* 카드 */
 
   /* ── 잉크(글자/어두운 면) ─────────────────────────────────────────── */
-  --color-ink: #0b1b2b; /* 제목, 어두운 밴드 배경 */
-  --color-ink-2: #13293d;
-  --color-ink-3: #1d3a52;
-  --color-body: #2b3d4d; /* 본문 글자 */
-  --color-muted: #5c6e7d; /* 보조 설명 — 종이 배경 대비 4.94:1 (AA 통과) */
-  --color-on-ink: #f3ece1; /* 어두운 면 위의 글자 */
-  --color-on-ink-muted: #b9c6d2;
+  --color-ink: #271741; /* 제목, 어두운 밴드 배경 */
+  --color-ink-2: #362053;
+  --color-ink-3: #462967;
+  --color-body: #36294b; /* 본문 글자 — 종이 배경 대비 12.7:1 */
+  --color-muted: #605171; /* 보조 설명 — 종이 배경 대비 6.87:1 (AA 통과) */
+  --color-on-ink: #fff5ff; /* 어두운 면 위의 글자 */
+  --color-on-ink-muted: #e0d0f2;
 
   /**
    * ── 강조색 2단 구조 ───────────────────────────────────────────────
@@ -28,24 +33,55 @@
    *   --color-accent-text : 작은 글자, 그리고 흰 글자를 얹는 면
    * 밝은 쪽을 흰 글자 아래 쓰면 대비가 3:1 아래로 떨어진다.
    */
-  --color-accent: #efa13c; /* amber - 장식 */
-  --color-accent-soft: #fbe3c0;
-  --color-accent-hover: #f7b45b; /* 장식 앰버 위에 마우스를 올렸을 때 */
-  --color-accent-text: #93530a; /* amber - 글자/흰글자 바탕 (흰 배경 대비 4.9:1) */
-  --color-accent-text-hover: #7c4507; /* 주 버튼 hover */
-  --color-accent-2: #16a39a; /* teal - 장식 */
-  --color-accent-2-soft: #d3f0ed;
-  --color-accent-2-text: #0a5f59; /* teal - 글자 (흰 배경 대비 5.4:1) */
+  --color-accent: #ffd4ec; /* 핑크 - 장식 (잉크 글자 대비 12.4:1) */
+  --color-accent-soft: #fce3f3;
+  --color-accent-hover: #ffe2f3; /* 장식 핑크 위에 마우스를 올렸을 때 */
+  --color-accent-text: #713665; /* 자두색 - 글자/흰글자 바탕 (흰 배경 대비 8.7:1) */
+  --color-accent-text-hover: #512345; /* 주 버튼 hover */
+  --color-accent-2: #a3ebdf; /* 민트 - 장식 */
+  --color-accent-2-soft: #d3f5ef;
+  --color-accent-2-text: #215c55; /* 민트 - 글자 (흰 배경 대비 7.7:1) */
 
-  --color-line: rgba(11, 27, 43, 0.12);
-  --color-line-strong: rgba(11, 27, 43, 0.22);
-  --color-line-on-ink: rgba(243, 236, 225, 0.18);
+  --color-line: #4d2c7b26;
+  --color-line-strong: #4d2c7b55;
+  --color-line-on-ink: #fff2ff43;
+
+  /* 상단 고정 헤더 바탕. 거의 불투명해서 아래 글자가 비치지 않는다. */
+  --color-header-bg: #fcf8fff5;
+
+  /**
+   * ── 포스터 히어로(메인 첫 화면) ───────────────────────────────────
+   * 메인 히어로에서만 쓰는 값. 포스터 그림과 색이 이어지도록 고른 것이라
+   * 다른 섹션에서 가져다 쓰지 말 것. 대비는 가장 진한 바탕(#ccb0ef) 기준.
+   */
+  --hero-bg-from: #f4e7ff;
+  --hero-bg-mid: #d9c3fa;
+  --hero-bg-to: #ccb0ef;
+  --hero-glow: #eadbff;
+  --hero-dot: #694f9a; /* 왼쪽 위 점 무늬 */
+  --hero-text: #362050;
+  --hero-headline: #2a1945; /* 8.3:1 */
+  --hero-wordmark: #603ba2;
+  --hero-wordmark-shadow: #fff8ff;
+  --hero-lead: #453155; /* 6.0:1 */
+  --hero-cta: #593291; /* 지원하기 버튼 바탕 — 흰 글자 대비 9.2:1 */
+  --hero-cta-hover: #46237a;
+  --hero-cta-ghost-bg: #fff5fd;
+  --hero-cta-ghost-text: #48266f; /* 11.1:1 */
+  --hero-cta-ghost-border: #855aac;
+  --hero-poster-frame: #fff7fe;
+  --hero-poster-shadow: 6px 8px 0 #58368666, 0 15px 42px #4b2c6f43;
 
   /* ── 서체 ─────────────────────────────────────────────────────────── */
+  /**
+   * 사이트 전체가 배달의민족 주아체(Jua) 하나를 쓴다. 굵기는 400 하나뿐이다.
+   * 파일과 라이선스(SIL OFL)는 src/styles/talkmate-poster-theme/ 에 있다.
+   * 주아체에 없는 드문 한글 음절은 아래 시스템 고딕으로 대신 그려진다.
+   */
   --font-sans:
-    'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI',
-    'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  --font-display: 'Fraunces', 'Pretendard Variable', Pretendard, Georgia, 'Times New Roman', serif;
+    TalkMateJua, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic',
+    system-ui, sans-serif;
+  --font-display: var(--font-sans);
 
   /* 타입 스케일 — clamp 로 뷰포트에 따라 연속 변화 */
   --text-xs: 0.75rem; /* 12px */
@@ -87,14 +123,14 @@
   --mobile-cta-height: 72px;
 
   /* ── 모양 ─────────────────────────────────────────────────────────── */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
   --radius-pill: 999px;
 
   --shadow-sm: 0 1px 2px rgba(11, 27, 43, 0.06), 0 2px 8px rgba(11, 27, 43, 0.04);
-  --shadow-md: 0 2px 6px rgba(11, 27, 43, 0.06), 0 12px 28px rgba(11, 27, 43, 0.08);
+  --shadow-md: 0 3px 0 #6f499825, 0 12px 26px #40235d1a;
   --shadow-lg: 0 8px 20px rgba(11, 27, 43, 0.1), 0 28px 60px rgba(11, 27, 43, 0.14);
   --shadow-inset-line: inset 0 0 0 1px var(--color-line);
 

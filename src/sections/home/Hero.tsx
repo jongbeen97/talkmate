@@ -11,10 +11,11 @@ import styles from './Hero.module.css';
  * Hero — 메인 페이지 첫 화면
  * ══════════════════════════════════════════════════════════════════════
  *
- * 【화면 어디에 나오나】 메인(/) 맨 위, 사진이 깔린 큰 화면.
+ * 【화면 어디에 나오나】 메인(/) 맨 위. 라벤더 바탕에 글은 왼쪽, 포스터는 오른쪽
+ *   (모바일에서는 글 아래)에 비스듬히 놓인다.
  *
  * 【글을 고치려면】 src/content/home.ts 의 hero / quickFacts
- * 【사진을 바꾸려면】 src/content/images.ts 의 heroConversation
+ * 【포스터를 바꾸려면】 src/content/images.ts 의 heroPoster (alt 도 함께 고칠 것)
  * 【버튼 주소를 바꾸려면】 src/content/site.ts 의 links
  *
  * 이 파일에는 한국어 문장이 하나도 없습니다. 그게 정상입니다 —
@@ -23,16 +24,7 @@ import styles from './Hero.module.css';
 export function Hero() {
   return (
     <>
-      <div className={styles.hero} style={{ backgroundColor: images.heroConversation.tone }}>
-        <img
-          className={styles.image}
-          src={images.heroConversation.src}
-          alt={images.heroConversation.alt}
-          fetchPriority="high"
-        />
-        <div className={styles.scrim} aria-hidden="true" />
-        <div className={styles.grid} aria-hidden="true" />
-
+      <div className={styles.hero}>
         <div className={`container ${styles.inner}`}>
           <div className={styles.eyebrowRow}>
             <span className={styles.eyebrow}>{hero.eyebrow}</span>
@@ -54,6 +46,7 @@ export function Hero() {
               appearance="button"
               variant="onInkSolid"
               size="lg"
+              className={styles.ctaSolid}
               ariaLabel={`${links.apply.label} · ${links.apply.sublabel}`}
             >
               {links.apply.label}
@@ -63,6 +56,7 @@ export function Hero() {
               appearance="button"
               variant="onInk"
               size="lg"
+              className={styles.ctaGhost}
               ariaLabel={`${links.question.label} · ${links.question.sublabel}`}
             >
               {links.question.label}
@@ -74,6 +68,18 @@ export function Hero() {
             <span>QUESTION · {links.question.description}</span>
           </p>
         </div>
+
+        {/* 포스터는 장식이 아니라 동아리를 소개하는 그림이라 CSS 배경이 아닌 <img> 로 둔다.
+            글 다음에 두어 모바일에서는 글 → 포스터 순서로 읽힌다. */}
+        <img
+          className={styles.poster}
+          src={images.heroPoster.src}
+          alt={images.heroPoster.alt}
+          width={905}
+          height={1280}
+          style={{ backgroundColor: images.heroPoster.tone }}
+          fetchPriority="high"
+        />
       </div>
 
       {/* 히어로 아래쪽에 걸치는 요약 카드 3장 */}

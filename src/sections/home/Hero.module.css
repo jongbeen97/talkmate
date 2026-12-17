@@ -1,8 +1,12 @@
 /* ──────────────────────────────────────────────────────────────────────
- * Hero — 메인 페이지 맨 위 큰 화면
+ * Hero — 메인 페이지 맨 위 큰 화면 (포스터 테마)
  *
  * 화면 어디에 나오나: 메인(/) 첫 화면.
- * 쌓는 순서: 사진 → 어두운 겹 → 격자 무늬 → 글자, 그리고 아래 요약 카드 3장.
+ * 쌓는 순서: 라벤더 그라데이션 → 왼쪽 위 점 무늬 → 포스터 → 글자,
+ * 그리고 아래 요약 카드 3장.
+ *
+ * 모바일: 글 아래에 포스터가 가운데로 비스듬히 놓인다.
+ * 768px 이상: 글은 왼쪽 56%, 포스터는 오른쪽에 떠서 세로 가운데에 걸린다.
  *
  * 요약 카드는 일부러 히어로 '밖으로' 절반쯤 걸치게 두었습니다.
  * 블록이 칼같이 끊기지 않고 겹쳐야 화면에 깊이가 생깁니다.
@@ -12,63 +16,34 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: min(90svh, 820px);
-  display: flex;
-  align-items: flex-end;
-  padding-bottom: var(--space-9);
-  color: var(--color-on-ink);
-  background: var(--color-ink);
-}
-
-.image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 40%;
-  z-index: -3;
-}
-
-/* 사진 위에 덮는 어두운 겹. 글자 대비를 확보하는 유일한 장치이므로
-   사진을 바꿔도 이 값은 낮추지 마세요.
-   왼쪽에서 오른쪽으로 옅어지게 해서 글자는 왼쪽, 사진은 오른쪽이 살아납니다. */
-.scrim {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-6) 0 var(--space-7);
+  color: var(--hero-text);
   background:
-    linear-gradient(
-      100deg,
-      rgba(8, 20, 33, 0.95) 0%,
-      rgba(9, 22, 36, 0.8) 40%,
-      rgba(11, 27, 43, 0.46) 70%,
-      rgba(11, 27, 43, 0.62) 100%
-    ),
-    linear-gradient(180deg, rgba(11, 27, 43, 0.5) 0%, transparent 30%, rgba(11, 27, 43, 0.8) 100%),
-    radial-gradient(900px 520px at 4% 22%, rgba(239, 161, 60, 0.26), transparent 62%);
+    radial-gradient(ellipse at 78% 15%, var(--hero-glow) 0, transparent 48%),
+    linear-gradient(120deg, var(--hero-bg-from), var(--hero-bg-mid) 73%, var(--hero-bg-to));
 }
 
-/* 사진 위 미세 격자 — 디지털 질감 한 겹. 아주 옅게만. */
-.grid {
+/* 왼쪽 위에서 번져 나오는 점 무늬 — 포스터의 인쇄 질감을 흉내 낸 한 겹. */
+.hero::before {
+  content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  opacity: 0.14;
-  background-image:
-    linear-gradient(to right, rgba(243, 236, 225, 0.5) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(243, 236, 225, 0.5) 1px, transparent 1px);
-  background-size: 92px 92px;
-  mask-image: radial-gradient(820px 460px at 76% 34%, #000 0%, transparent 74%);
+  opacity: 0.23;
+  pointer-events: none;
+  background-image: radial-gradient(var(--hero-dot) 1px, transparent 1px);
+  background-size: 9px 9px;
+  mask-image: linear-gradient(125deg, #000 0%, transparent 63%);
 }
 
 .inner {
   position: relative;
+  z-index: 1;
   width: 100%;
-  padding-top: clamp(5rem, 13vh, 7rem);
   display: grid;
-  gap: var(--space-5);
-  max-width: 44rem;
+  gap: var(--space-3);
 }
 
 .eyebrowRow {
@@ -81,37 +56,36 @@
 .eyebrow {
   font-family: var(--font-display);
   font-size: var(--text-sm);
-  font-weight: 600;
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--hero-lead);
 }
 
 .wordmark {
   display: block;
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
   font-family: var(--font-display);
-  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
-  font-weight: 700;
-  letter-spacing: 0.34em;
-  color: var(--color-accent);
+  font-size: clamp(3.1875rem, 15vw, 5.3125rem);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  color: var(--hero-wordmark);
+  text-shadow: 2px 3px 0 var(--hero-wordmark-shadow);
+  white-space: nowrap;
 }
 
 .headline {
-  max-width: 17ch;
-  font-size: var(--text-5xl);
-  font-weight: 600;
-  line-height: 1.1;
-  color: #fff;
+  max-width: 24ch;
+  font-size: clamp(1.8125rem, 7.5vw, 2.75rem);
+  line-height: 1.15;
+  color: var(--hero-headline);
   white-space: pre-line;
-  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.4);
 }
 
 .lead {
   max-width: 32rem;
   font-size: var(--text-lg);
   line-height: var(--leading-body);
-  color: rgba(243, 236, 225, 0.88);
+  color: var(--hero-lead);
   white-space: pre-line;
 }
 
@@ -122,14 +96,50 @@
   margin-top: var(--space-2);
 }
 
+/* 버튼 변형(onInkSolid/onInk)은 어두운 바탕용이라 밝은 히어로에서는 색만 바꿔 쓴다.
+   .actions 를 앞에 붙여 Button.module.css 의 :hover 보다 확실히 이기게 한다. */
+.actions .ctaSolid {
+  color: var(--color-on-ink);
+  background: var(--hero-cta);
+  border-color: var(--hero-cta);
+  box-shadow: var(--shadow-md);
+}
+
+.actions .ctaSolid:hover {
+  background: var(--hero-cta-hover);
+  border-color: var(--hero-cta-hover);
+}
+
+.actions .ctaGhost {
+  color: var(--hero-cta-ghost-text);
+  background: var(--hero-cta-ghost-bg);
+  border-color: var(--hero-cta-ghost-border);
+}
+
+.actions .ctaGhost:hover {
+  background: var(--color-surface);
+  border-color: var(--hero-cta);
+}
+
 .applyNote {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-5);
   font-size: var(--text-sm);
-  /* 사진 위에 스크림 없이 올라가는 작은 글자라 충분히 밝게 둔다 */
-  color: rgba(243, 236, 225, 0.78);
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+  color: var(--hero-lead);
+}
+
+.poster {
+  position: relative;
+  justify-self: center;
+  width: clamp(136px, 44vw, 225px);
+  height: auto;
+  aspect-ratio: 905 / 1280;
+  object-fit: contain;
+  border: 5px solid var(--hero-poster-frame);
+  border-radius: 12px;
+  box-shadow: var(--hero-poster-shadow);
+  transform: rotate(5deg);
 }
 
 /* ── 히어로에 걸치는 요약 카드 세 장 ─────────────────────────────────── */
@@ -169,7 +179,8 @@
   color: var(--color-muted);
 }
 
-@media (min-width: 720px) {
+/* 768px 아래에서는 포스터가 히어로 맨 아래에 있어서 카드를 끌어올리면 포스터를 가린다. */
+@media (min-width: 768px) {
   .facts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     /* 히어로 위로 끌어올려 걸치게 한다 */
@@ -177,8 +188,36 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: clamp(580px, 75svh, 760px);
+    padding: var(--space-8) 0 var(--space-9);
+  }
+
+  /* 오른쪽 44% 는 포스터 자리. */
   .inner {
-    padding-top: clamp(6rem, 15vh, 8.5rem);
+    gap: var(--space-5);
+    padding-right: 44%;
+  }
+
+  .wordmark {
+    margin-bottom: var(--space-4);
+    font-size: clamp(3.625rem, 7.9vw, 7.75rem);
+  }
+
+  .headline {
+    font-size: clamp(2.0625rem, 4vw, 4rem);
+  }
+
+  .poster {
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    right: max(8%, calc((100vw - 1050px) / 2));
+    width: clamp(245px, 25vw, 330px);
+    border-width: 7px;
+    transform: translateY(-50%) rotate(7deg);
   }
 }

@@ -11,8 +11,10 @@
  *
  * ■ 아래 다섯 장은 운영진이 보내 준 실제 활동 사진이다.
  *     aboutStudyroom / curriculumSpeaking / curriculumGoal / curriculumMedia / expressionNotes
- *   나머지(히어로, MERIT, 컬처데이, 맺음 배경 등)는 아직 Unsplash 무료 사진이고,
+ *   메인 히어로는 사진 대신 동아리 포스터(heroPoster)를 쓴다.
+ *   나머지(MERIT, 컬처데이, 맺음 배경 등)는 아직 Unsplash 무료 사진이고,
  *   실제 사진이 준비되면 같은 방법으로 하나씩 바꾸면 된다.
+ *   public/images/hero-conversation.webp 는 index.html 의 og:image(링크 미리보기)로만 남아 있다.
  */
 
 export interface SiteImage {
@@ -23,10 +25,11 @@ export interface SiteImage {
 }
 
 export const images = {
-  heroConversation: {
-    src: '/images/hero-conversation.webp',
-    alt: '카페 테이블에 둘러앉아 웃으며 이야기를 나누는 사람들',
-    tone: '#d9d9d9',
+  /** 메인 첫 화면 오른쪽(모바일은 글 아래)에 비스듬히 놓이는 동아리 포스터. */
+  heroPoster: {
+    src: '/images/talkmate-poster.jpg',
+    alt: "보라색 바탕에 눈이 달린 동그란 캐릭터와 구름이 둘러싼 가운데 'TALK MATE 영어 회화 문화 동아리'라고 적힌 동아리 포스터",
+    tone: '#b392ec',
   },
   aboutStudyroom: {
     src: '/images/about-studyroom.webp',

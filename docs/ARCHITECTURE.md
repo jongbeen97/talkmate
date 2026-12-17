@@ -23,7 +23,7 @@ pages  →  sections  →  components  →  content  →  lib
 
 ```
 talkmate/
-├─ index.html                  메타 태그, 폰트 CDN, #root
+├─ index.html                  메타 태그, 포스터 preload, #root
 ├─ vite.config.ts              빌드 설정 + CSP meta 주입 플러그인 + 테스트 설정
 ├─ vercel.json                 SPA rewrite + 보안 헤더
 ├─ eslint.config.js            레이어 경계와 보안 금지 규칙
@@ -32,7 +32,7 @@ talkmate/
 ├─ public/
 │  ├─ favicon.svg
 │  ├─ robots.txt
-│  └─ images/                  사진 14장 (webp)
+│  └─ images/                  사진 14장 (webp) + 메인 포스터 1장 (jpg)
 └─ src/
    ├─ main.tsx                 BrowserRouter 마운트
    ├─ App.tsx                  라우트 + 헤더/푸터/모바일 CTA

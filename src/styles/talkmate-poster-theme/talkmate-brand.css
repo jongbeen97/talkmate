@@ -1,0 +1,24 @@
+/* ──────────────────────────────────────────────────────────────────────
+ * TALK MATE 포스터 테마 — 서체 등록
+ *
+ * main.tsx 에서 global.css 다음에 불러온다.
+ *
+ * 원래 테마 파일에 있던 나머지 규칙은 각자 제자리로 옮겼다.
+ *   - 색·모서리·그림자 값   → src/styles/tokens.css
+ *   - 굵기 고정(400)        → src/styles/global.css 의 font-synthesis
+ *   - 헤더 바탕·밑줄        → src/components/layout/SiteHeader.module.css
+ *   - 메인 히어로 + 포스터  → src/sections/home/Hero.module.css (포스터는 <img> 로)
+ * 해시가 붙은 CSS Modules 클래스 이름([class*='_hero_'])에 기대는 선택자는
+ * 빌드 설정이 바뀌면 조용히 깨지기 때문에 쓰지 않는다.
+ *
+ * 서체: 배달의민족 주아체(Jua) — SIL Open Font License 1.1, 같은 폴더의 OFL-Jua.txt.
+ * Jua-Regular.woff2 는 Jua-Regular.ttf 를 압축 형식만 바꾼 것이다(글리프 변경 없음).
+ * ────────────────────────────────────────────────────────────────────── */
+
+@font-face {
+  font-family: TalkMateJua;
+  src: url('./Jua-Regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
