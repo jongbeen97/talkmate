@@ -4,8 +4,8 @@
  *   layout="row"     좁은 화면: 가로 스크롤 / 넓은 화면: 한 줄에 전부
  *   layout="mosaic"  넓은 화면에서 첫 장을 크게 깔고 나머지를 둘러 놓음(잡지식 배치)
  *
- * 사진 다섯 장을 똑같은 크기로 나란히 놓으면 자동 생성된 목록처럼 보입니다.
- * 그래서 메인과 기수 페이지는 mosaic 을 씁니다.
+ * 세 장일 때는 같은 크기로, 네 장 이상일 때는 첫 장을 크게 배치합니다.
+ * 메인과 기수 페이지는 mosaic 을 씁니다.
  * ────────────────────────────────────────────────────────────────────── */
 
 .scroller {
@@ -43,6 +43,11 @@
   height: 100%;
   object-fit: cover;
   transition: transform 700ms var(--ease-out);
+}
+
+.three .frame {
+  aspect-ratio: 4 / 3;
+  height: auto;
 }
 
 .item:hover .image {
@@ -110,6 +115,22 @@
 
   .mosaic .frame {
     aspect-ratio: auto;
+  }
+
+  /* 세 장일 때는 빈 모자이크 칸 없이 같은 크기로 배치합니다. */
+  .mosaic.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+
+  .mosaic.three > :first-child {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .mosaic.three .frame {
+    aspect-ratio: 4 / 3;
+    height: auto;
   }
 
   .mosaic .caption {
