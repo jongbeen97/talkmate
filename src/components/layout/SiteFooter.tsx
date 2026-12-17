@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { navItems } from '@/content/nav';
-import { links, organizers, recruit, site } from '@/content/site';
+import { links, recruit, site } from '@/content/site';
 import { ExternalLink } from '@/components/ui/ExternalLink';
 import styles from './SiteFooter.module.css';
 
@@ -72,18 +72,6 @@ export function SiteFooter() {
                 <li>{recruit.region.value}</li>
                 <li>{recruit.minimumCommitment.value}</li>
               </ul>
-            </div>
-
-            <div>
-              <h2 className={styles.columnTitle}>Contact</h2>
-              {organizers.map((organizer) => (
-                <p key={organizer.name} className={styles.organizer}>
-                  <span className={styles.organizerName}>
-                    {organizer.affiliation} {organizer.name}
-                  </span>
-                  <a href={`tel:${organizer.phone.replace(/-/g, '')}`}>{organizer.phone}</a>
-                </p>
-              ))}
             </div>
           </div>
         </div>

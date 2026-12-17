@@ -1,4 +1,5 @@
-import { links, organizers, recruit } from '@/content/site';
+import { links, recruit } from '@/content/site';
+import { Section } from '@/components/layout/Section';
 import { SplitSection } from '@/components/layout/SplitSection';
 import { ExternalLink } from '@/components/ui/ExternalLink';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -8,14 +9,14 @@ import styles from './RecruitInfo.module.css';
 
 /**
  * ══════════════════════════════════════════════════════════════════════
- * RecruitInfo / ApplyAndOrganizer — 모집 안내
+ * RecruitInfo / ApplySection — 모집 안내
  * ══════════════════════════════════════════════════════════════════════
  *
  * 【화면 어디에 나오나】 동아리 소개(/about) 아래쪽 두 구간.
  *   RecruitInfo        왼쪽 제목 + 오른쪽 정보 카드 6개
- *   ApplyAndOrganizer  왼쪽 '지원 방법'(어두운 상자) + 오른쪽 '운영진'
+ *   ApplySection       '지원 방법' 어두운 상자 + APPLY / QUESTION 버튼
  *
- * 【내용을 고치려면】 src/content/site.ts 의 recruit / links / organizers
+ * 【내용을 고치려면】 src/content/site.ts 의 recruit / links
  *
  * 【표를 쓰지 않은 이유】
  *   항목을 표로 늘어놓으면 모집 페이지가 제출 서류처럼 읽히고,
@@ -66,69 +67,42 @@ export function RecruitInfo() {
   );
 }
 
-/** 지원 방법과 운영진 연락처를 한 줄에 나란히 둡니다. */
-export function ApplyAndOrganizer() {
+/** 지원 방법 안내. */
+export function ApplySection() {
   return (
-    <SplitSection
-      surface="sunken"
-      ratio="balanced"
-      ariaLabelledBy="apply-heading"
-      left={
-        <div
-          className={cardClass({ tone: 'ink', pad: 'lg', round: 'lg', className: styles.applyBox })}
-        >
-          <h2 className={styles.applyTitle} id="apply-heading">
-            지원 방법
-          </h2>
-          <p className={styles.applyBody}>
-            아래 APPLY 버튼을 누르면 구글 폼이 새 창에서 열립니다. 작성에는 5분이면 충분하고, 제출
-            후에는 운영진이 오픈채팅으로 안내를 드립니다. 궁금한 점이 있으면 지원 전에 QUESTION 으로
-            먼저 물어보셔도 됩니다.
-          </p>
-          <div className={styles.applyActions}>
-            <ExternalLink
-              href={links.apply.href}
-              appearance="button"
-              variant="onInkSolid"
-              size="lg"
-              ariaLabel={`${links.apply.label} · ${links.apply.sublabel}`}
-            >
-              {links.apply.label} · {links.apply.sublabel}
-            </ExternalLink>
-            <ExternalLink
-              href={links.question.href}
-              appearance="button"
-              variant="onInk"
-              size="lg"
-              ariaLabel={`${links.question.label} · ${links.question.sublabel}`}
-            >
-              {links.question.label} · {links.question.sublabel}
-            </ExternalLink>
-          </div>
+    <Section surface="sunken" ariaLabelledBy="apply-heading">
+      <div
+        className={cardClass({ tone: 'ink', pad: 'lg', round: 'lg', className: styles.applyBox })}
+      >
+        <h2 className={styles.applyTitle} id="apply-heading">
+          지원 방법
+        </h2>
+        <p className={styles.applyBody}>
+          아래 APPLY 버튼을 누르면 구글 폼이 새 창에서 열립니다. 작성에는 5분이면 충분하고, 제출
+          후에는 운영진이 오픈채팅으로 안내를 드립니다. 궁금한 점이 있으면 지원 전에 QUESTION 으로
+          먼저 물어보셔도 됩니다.
+        </p>
+        <div className={styles.applyActions}>
+          <ExternalLink
+            href={links.apply.href}
+            appearance="button"
+            variant="onInkSolid"
+            size="lg"
+            ariaLabel={`${links.apply.label} · ${links.apply.sublabel}`}
+          >
+            {links.apply.label} · {links.apply.sublabel}
+          </ExternalLink>
+          <ExternalLink
+            href={links.question.href}
+            appearance="button"
+            variant="onInk"
+            size="lg"
+            ariaLabel={`${links.question.label} · ${links.question.sublabel}`}
+          >
+            {links.question.label} · {links.question.sublabel}
+          </ExternalLink>
         </div>
-      }
-      right={
-        <div className={cardClass({ pad: 'lg', round: 'lg', className: styles.organizerBox })}>
-          <h2 className={styles.organizerTitle}>운영진 정보</h2>
-          {organizers.map((organizer) => (
-            <div key={organizer.name} className={styles.organizer}>
-              <span className={styles.organizerName}>{organizer.name}</span>
-              <span className={styles.organizerMeta}>
-                {organizer.affiliation} · {organizer.role}
-              </span>
-              <a
-                className={styles.organizerPhone}
-                href={`tel:${organizer.phone.replace(/-/g, '')}`}
-              >
-                {organizer.phone}
-              </a>
-            </div>
-          ))}
-          <p className={styles.organizerNote}>
-            전화가 어려우면 오픈채팅으로 메시지를 남겨 주세요. 보통 하루 안에 답장드립니다.
-          </p>
-        </div>
-      }
-    />
+      </div>
+    </Section>
   );
 }

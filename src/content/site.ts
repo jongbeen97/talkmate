@@ -52,15 +52,3 @@ export const links = {
     href: 'https://open.kakao.com/o/sbKeBR1i',
   },
 } as const;
-
-/** 운영진 — 모집 글에 공개된 연락처만 싣는다. 비공개 연락처를 여기에 추가하지 말 것. */
-export const organizers = [
-  {
-    name: '김세영',
-    role: '운영진',
-    affiliation: '영문 25학번',
-    phone: '010-8655-2070',
-  },
-] as const;
-
-export type OrganizerEntry = (typeof organizers)[number];

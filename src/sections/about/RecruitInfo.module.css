@@ -41,7 +41,8 @@
   display: grid;
   gap: var(--space-4);
   align-content: start;
-  height: 100%;
+  /* 한 줄이 너무 길어지지 않게 — 읽기 좋은 폭에서 끊는다 */
+  max-width: 46rem;
 }
 
 .applyTitle {
@@ -62,52 +63,6 @@
 }
 
 /* ── 운영진 ──────────────────────────────────────────────────────────── */
-
-.organizerBox {
-  display: grid;
-  gap: var(--space-4);
-  align-content: start;
-  height: 100%;
-}
-
-.organizerTitle {
-  font-size: var(--text-xl);
-}
-
-.organizer {
-  display: grid;
-  gap: var(--space-1);
-  padding-top: var(--space-4);
-  border-top: 1px dashed var(--color-line);
-}
-
-.organizerName {
-  font-size: var(--text-lg);
-  font-weight: 700;
-  color: var(--color-ink);
-}
-
-.organizerMeta {
-  font-size: var(--text-base);
-  color: var(--color-muted);
-}
-
-.organizerPhone {
-  font-size: var(--text-lg);
-  font-weight: 600;
-  color: var(--color-accent-2-text);
-  text-decoration: none;
-}
-
-.organizerPhone:hover {
-  text-decoration: underline;
-}
-
-.organizerNote {
-  font-size: var(--text-sm);
-  line-height: var(--leading-snug);
-  color: var(--color-muted);
-}
 
 @media (min-width: 560px) {
   .grid {

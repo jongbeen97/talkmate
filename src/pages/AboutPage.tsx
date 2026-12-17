@@ -5,7 +5,7 @@ import { PageHero } from '@/components/layout/PageHero';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { AboutIntro } from '@/sections/about/AboutIntro';
 import { CurriculumDetail } from '@/sections/about/CurriculumDetail';
-import { ApplyAndOrganizer, RecruitInfo } from '@/sections/about/RecruitInfo';
+import { ApplySection, RecruitInfo } from '@/sections/about/RecruitInfo';
 import { MeritSection } from '@/sections/shared/MeritSection';
 
 /**
@@ -19,7 +19,7 @@ import { MeritSection } from '@/sections/shared/MeritSection';
  *   3 CurriculumDetail   커리큘럼 3가지 상세 (사진과 글이 좌우로 번갈아)
  *   4 MeritSection       토크 메이트 MERIT (어두운 밴드)
  *   5 RecruitInfo        모집 안내 카드
- *   6 ApplyAndOrganizer  지원 방법 + 운영진 (한 행에 두 주제)
+ *   6 ApplySection       지원 방법 (APPLY / QUESTION 버튼)
  *   7 ClosingCta         지원 안내
  */
 export function AboutPage() {
@@ -42,7 +42,7 @@ export function AboutPage() {
         lead="영어 모임은 많습니다. 토크 메이트를 고를 이유는 이 두 가지입니다."
       />
       <RecruitInfo />
-      <ApplyAndOrganizer />
+      <ApplySection />
       <ClosingCta
         eyebrow="Join Us"
         headline={'궁금한 건 물어보고,\n마음이 서면 지원하기'}
