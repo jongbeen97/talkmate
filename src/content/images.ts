@@ -31,6 +31,21 @@ export const images = {
     alt: "보라색 바탕에 눈이 달린 동그란 캐릭터와 구름이 둘러싼 가운데 'TALK MATE 영어 회화 문화 동아리'라고 적힌 동아리 포스터",
     tone: '#b392ec',
   },
+  bunnyStudy: {
+    src: '/images/talkmate-bunny-study.webp',
+    alt: '공책에 연필로 공부하는 흰 토끼 캐릭터',
+    tone: '#f5ede2',
+  },
+  bunnyReading: {
+    src: '/images/talkmate-bunny-reading.webp',
+    alt: '책을 읽고 있는 흰 토끼 캐릭터',
+    tone: '#f5ede2',
+  },
+  bunnyTalk: {
+    src: '/images/talkmate-bunny-talk.webp',
+    alt: '차를 마시며 대화하는 두 토끼 캐릭터',
+    tone: '#f5ede2',
+  },
   aboutStudyroom: {
     src: '/images/about-studyroom.webp',
     alt: '창가 스터디룸에서 노트북과 공책을 펴 놓고 각자 준비하는 동아리 멤버 세 사람',

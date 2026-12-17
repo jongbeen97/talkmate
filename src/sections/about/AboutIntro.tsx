@@ -37,11 +37,11 @@ export function AboutIntro() {
       }
       right={
         <div className={styles.side}>
-          <figure className={styles.figure} style={{ backgroundColor: images.aboutStudyroom.tone }}>
+          <figure className={styles.figure} style={{ backgroundColor: images.bunnyReading.tone }}>
             <img
               className={styles.image}
-              src={images.aboutStudyroom.src}
-              alt={images.aboutStudyroom.alt}
+              src={images.bunnyReading.src}
+              alt={images.bunnyReading.alt}
               loading="lazy"
             />
           </figure>

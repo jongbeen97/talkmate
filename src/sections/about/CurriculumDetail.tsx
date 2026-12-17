@@ -1,4 +1,5 @@
 import { curriculum } from '@/content/about';
+import { images } from '@/content/images';
 import { Section } from '@/components/layout/Section';
 import { Badge } from '@/components/ui/Badge';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -16,6 +17,12 @@ import styles from './CurriculumDetail.module.css';
  * 【내용을 고치려면】 src/content/about.ts 의 curriculum
  *   메인 페이지의 커리큘럼 카드와 같은 데이터를 씁니다 — 한 곳만 고치면 양쪽이 바뀝니다.
  */
+const illustrationById = {
+  speaking: images.bunnyTalk,
+  goal: images.bunnyStudy,
+  media: images.bunnyReading,
+} as const;
+
 export function CurriculumDetail() {
   return (
     <Section surface="sunken" ariaLabelledBy="curriculum-detail-heading">
@@ -29,11 +36,14 @@ export function CurriculumDetail() {
       <ul className={styles.list}>
         {curriculum.map((item) => (
           <li key={item.id} className={styles.row}>
-            <figure className={styles.figure} style={{ backgroundColor: item.image.tone }}>
+            <figure
+              className={styles.figure}
+              style={{ backgroundColor: illustrationById[item.id].tone }}
+            >
               <img
                 className={styles.image}
-                src={item.image.src}
-                alt={item.image.alt}
+                src={illustrationById[item.id].src}
+                alt={illustrationById[item.id].alt}
                 loading="lazy"
               />
               <span className={styles.tagOnImage}>
