@@ -11,7 +11,7 @@ import styles from './ActivityGallery.module.css';
  *
  * 【사진을 바꾸려면】 src/content/seasons.ts 의 activityPhotos
  *   - 파일은 public/images/ 에 넣습니다
- *   - 실제 사진으로 바꿨으면 isPlaceholder 를 false 로 내리세요 ('예시 사진' 배지가 사라집니다)
+ *   - 실제 활동 사진으로 바꿨을 때만 isPlaceholder 를 false 로 내리세요 ('예시 사진' 배지가 사라집니다)
  *   - 자세한 절차: docs/CONTENT_GUIDE.md 의 "활동 사진 올리기"
  *
  * 【배치 방식】
@@ -30,7 +30,7 @@ interface ActivityGalleryProps {
 export function ActivityGallery({ photos, layout = 'mosaic', hint }: ActivityGalleryProps) {
   return (
     <div>
-      <ul className={`${styles.scroller} ${styles[layout]}`}>
+      <ul className={`${styles.scroller} ${styles[layout]} ${photos.length === 3 ? styles.three : ''}`}>
         {photos.map((photo) => (
           <li key={photo.id} className={styles.item}>
             <div className={styles.frame} style={{ backgroundColor: photo.tone }}>
