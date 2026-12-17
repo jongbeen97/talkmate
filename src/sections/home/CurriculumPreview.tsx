@@ -78,11 +78,6 @@ export function CurriculumPreview() {
                   <span className={styles.tag}>
                     <Badge tone="ink">{item.tag}</Badge>
                   </span>
-                  {photo.isPlaceholder ? (
-                    <span className={styles.exampleBadge}>
-                      <Badge tone="onPhoto">예시 사진</Badge>
-                    </span>
-                  ) : null}
                 </div>
 
                 <div className={styles.body}>
