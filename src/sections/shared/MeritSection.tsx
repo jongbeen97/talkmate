@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { merits } from '@/content/about';
+import { images } from '@/content/images';
 import { sectionCopy } from '@/content/home';
 import { Section } from '@/components/layout/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -28,9 +29,23 @@ interface MeritSectionProps {
   /** 오른쪽 위에 '소개 보기' 링크를 넣을지. 메인에서만 씁니다. */
   readonly linkTo?: string | undefined;
   readonly linkLabel?: string | undefined;
+  /** 소개 페이지에서 사진 대신 토끼 일러스트를 사용합니다. */
+  readonly illustrated?: boolean | undefined;
 }
 
-export function MeritSection({ labelEn, title, lead, linkTo, linkLabel }: MeritSectionProps) {
+const meritIllustrations = {
+  'real-communication': images.bunnyTalk,
+  'word-up-culture-day': images.bunnyReading,
+} as const;
+
+export function MeritSection({
+  labelEn,
+  title,
+  lead,
+  linkTo,
+  linkLabel,
+  illustrated,
+}: MeritSectionProps) {
   const copy = sectionCopy.merit;
 
   return (
@@ -55,11 +70,15 @@ export function MeritSection({ labelEn, title, lead, linkTo, linkLabel }: MeritS
 
       <ul className={styles.list}>
         {merits.map((merit) => (
-          <li key={merit.id} className={styles.card} style={{ backgroundColor: merit.image.tone }}>
+          <li
+            key={merit.id}
+            className={styles.card}
+            style={{ backgroundColor: illustrated ? '#27323c' : merit.image.tone }}
+          >
             <img
               className={styles.image}
-              src={merit.image.src}
-              alt={merit.image.alt}
+              src={(illustrated ? meritIllustrations[merit.id] : merit.image).src}
+              alt={(illustrated ? meritIllustrations[merit.id] : merit.image).alt}
               loading="lazy"
             />
             <div className={styles.scrim} aria-hidden="true" />
